@@ -258,9 +258,20 @@ export const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
           {/* SISI KIRI: SOSIAL MEDIA */}
           <div className="flex flex-col justify-start space-y-6 md:space-y-8">
-            <p className="text-textMuted text-base md:text-lg leading-relaxed">
-              {t("contact.description")}
-            </p>
+            <div className="space-y-3">
+              <p className="text-textMuted text-base md:text-lg leading-relaxed">
+                {t("contact.description")}
+              </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-textMuted">
+                <span>Bekasi, Indonesia</span>
+                <a
+                  href="tel:+6282216375651"
+                  className="text-primary hover:underline"
+                >
+                  +62 822-1637-5651
+                </a>
+              </div>
+            </div>
             <div className="grid grid-cols-2 gap-3 md:gap-4">
               {[
                 {

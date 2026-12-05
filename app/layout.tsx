@@ -25,24 +25,30 @@ const dancingScript = Dancing_Script({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://lindungi-profile-portofolio.vercel.app"),
   title: {
-    default: "Rahma Lindungi Laowo — UI/UX Designer & Frontend Developer",
+    default: "Rahma Lindungi Laowo — Full-Stack, AI & UI/UX Developer",
     template: "%s | Rahma Lindungi Laowo",
   },
   description:
-    "Portfolio of Rahma Lindungi Laowo, an Information Systems student at Jakarta International University focusing on UI/UX Design, Web, and Mobile development.",
+    "Portfolio of Rahma Lindungi Laowo — Information Systems student at Jakarta International University (Expected 2027), Full-Stack Web Developer, Project Lead, and AI/RAG & UI/UX Builder.",
   keywords: [
     "Rahma Lindungi Laowo",
+    "Full-Stack Developer",
+    "Project Lead",
+    "AI & RAG Developer",
     "UI/UX Designer",
-    "Frontend Developer",
-    "Portfolio",
     "Next.js",
+    "Laravel",
+    "PostgreSQL",
     "Jakarta International University",
+    "Bekasi",
   ],
   openGraph: {
-    title: "Rahma Lindungi Laowo — UI/UX Designer & Frontend Developer",
+    title: "Rahma Lindungi Laowo — Full-Stack, AI & UI/UX Developer",
     description:
-      "Explore UI/UX prototypes, web applications, mobile apps, and certifications by Rahma Lindungi Laowo.",
+      "Explore web platforms, AI/RAG projects, UI/UX prototypes, mobile apps, and competition awards by Rahma Lindungi Laowo.",
+    url: "https://lindungi-profile-portofolio.vercel.app/",
     type: "website",
   },
 };

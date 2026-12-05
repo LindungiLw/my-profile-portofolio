@@ -3,6 +3,7 @@
 Aplikasi web portfolio pribadi yang dibangun menggunakan **Next.js 16 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**. Situs ini menggabungkan halaman profil interaktif berbasis 3D, sistem multi-tema, dukungan dwibahasa (EN/ID), dashboard analitik GitHub, serta halaman studi kasus proyek yang di-prerender secara statis.
 
 Repository: [github.com/LindungiLw/my-profile-portofolio](https://github.com/LindungiLw/my-profile-portofolio)
+Live Demo: [lindungi-profile-portofolio.vercel.app](https://lindungi-profile-portofolio.vercel.app/)
 
 ---
 

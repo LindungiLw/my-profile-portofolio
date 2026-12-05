@@ -92,7 +92,7 @@ export const About = ({ onMouseClick }: AboutProps) => {
               {" "}
               {t("about.university")}
             </span>
-            .
+            {t("about.graduation")}
           </p>
           <p>
             {t("about.passion")}
@@ -112,7 +112,7 @@ export const About = ({ onMouseClick }: AboutProps) => {
           tabIndex={0}
           aria-pressed={isFlipped}
           aria-label={isFlipped ? t("about.hoverBio") : t("about.hoverPhoto")}
-          className="md:col-span-5 relative perspective-1000 pointer-events-auto cursor-pointer h-[420px] md:h-[460px] group w-full max-w-sm mx-auto md:max-w-none focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-xl"
+          className="md:col-span-5 relative perspective-1000 pointer-events-auto cursor-pointer h-[450px] md:h-[480px] group w-full max-w-sm mx-auto md:max-w-none focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-xl"
           onClick={() => setIsFlipped((prev) => !prev)}
           onKeyDown={handleCardKeyDown}
         >
@@ -124,8 +124,8 @@ export const About = ({ onMouseClick }: AboutProps) => {
             className={`relative w-full h-full transition-transform duration-700 preserve-3d ${isFlipped ? "rotate-y-180" : ""}`}
           >
             {/* BAGIAN DEPAN */}
-            <div className="absolute inset-0 w-full h-full backface-hidden bg-surface/90 backdrop-blur-md border border-surface-light rounded-xl p-6 shadow-2xl">
-              <div className="flex items-center justify-between mb-6 border-b border-surface-light pb-4">
+            <div className="absolute inset-0 w-full h-full backface-hidden bg-surface/90 backdrop-blur-md border border-surface-light rounded-xl p-6 shadow-2xl flex flex-col justify-between">
+              <div className="flex items-center justify-between mb-4 border-b border-surface-light pb-3">
                 <span className="text-xs font-bold uppercase tracking-widest text-textMuted">
                   {t("about.cardTitle")}
                 </span>
@@ -135,7 +135,7 @@ export const About = ({ onMouseClick }: AboutProps) => {
                   <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
                 </div>
               </div>
-              <div className="space-y-4 font-mono text-xs md:text-sm">
+              <div className="space-y-3 font-mono text-xs md:text-sm flex-1 flex flex-col justify-center">
                 <div className="flex justify-between items-center border-b border-surface-light/50 pb-2">
                   <span className="text-textMuted">Name:</span>
                   <span className="text-primary text-right">
@@ -149,9 +149,17 @@ export const About = ({ onMouseClick }: AboutProps) => {
                   </span>
                 </div>
                 <div className="flex justify-between items-center border-b border-surface-light/50 pb-2">
-                  <span className="text-textMuted">Focus:</span>
+                  <span className="text-textMuted">
+                    {t("about.focusLabel")}
+                  </span>
                   <span className="text-textMain text-right">
-                    &quot;UI/UX &amp; frontend&quot;
+                    &quot;{t("about.focusValue")}&quot;
+                  </span>
+                </div>
+                <div className="flex justify-between items-center border-b border-surface-light/50 pb-2">
+                  <span className="text-textMuted">{t("about.gradLabel")}</span>
+                  <span className="text-textMain text-right">
+                    &quot;{t("about.gradValue")}&quot;
                   </span>
                 </div>
                 <div className="flex justify-between items-center pb-2">
@@ -160,7 +168,7 @@ export const About = ({ onMouseClick }: AboutProps) => {
                     &quot;{t("about.locValue")}&quot;
                   </span>
                 </div>
-                <div className="pt-4 space-y-4">
+                <div className="pt-2 space-y-4">
                   <div className="space-y-2">
                     <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-textMuted">
                       <span>{t("about.creativity")}</span>
@@ -173,10 +181,10 @@ export const About = ({ onMouseClick }: AboutProps) => {
                   <div className="space-y-2">
                     <div className="flex justify-between text-[11px] font-bold uppercase tracking-wider text-textMuted">
                       <span>{t("about.logic")}</span>
-                      <span className="text-primary tabular-nums">70%</span>
+                      <span className="text-primary tabular-nums">90%</span>
                     </div>
                     <div className="w-full h-1.5 bg-main rounded-full overflow-hidden border border-surface-light">
-                      <div className="w-[70%] h-full bg-primary" />
+                      <div className="w-[90%] h-full bg-primary" />
                     </div>
                   </div>
                 </div>

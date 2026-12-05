@@ -120,19 +120,19 @@ export const Hero = () => {
     <section className="flex min-h-[90vh] md:min-h-screen items-center justify-center relative w-full max-w-7xl mx-auto px-4 md:px-6 overflow-x-hidden pt-20 pb-24 md:py-0">
       <div className="hidden sm:flex absolute left-6 md:left-12 bottom-20 gap-8 text-textMuted font-bold text-lg md:text-xl leading-snug tracking-tighter mix-blend-screen opacity-80 pointer-events-none z-10 transition-colors duration-500">
         <div>
-          <p>CSS</p>
-          <p>SAP</p>
-          <p>JS</p>
-          <p className="text-textMain">HTML</p>
-          <p>React</p>
+          <p>PHP</p>
+          <p>Laravel</p>
+          <p>SQL</p>
+          <p>PostgreSQL</p>
+          <p className="text-textMain">TypeScript</p>
         </div>
         <div>
-          <p>Tailwind</p>
-          <p>Dart</p>
-          <p>Flutter</p>
-          <p>Java</p>
-          <p>Python</p>
+          <p>React</p>
           <p className="text-textMain">Next.js</p>
+          <p>Flutter</p>
+          <p>RAG / LLM</p>
+          <p>AWS / GCP</p>
+          <p>Figma</p>
         </div>
       </div>
 
