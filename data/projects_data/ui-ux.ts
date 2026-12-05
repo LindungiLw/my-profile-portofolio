@@ -2,6 +2,38 @@ import type { Project } from "../projects";
 
 export const uiUxProjects: Project[] = [
   {
+    slug: "smart-home",
+    overline: "UNESCO UNITWIN Design Sprint • Jul – Aug 2025",
+    title: "Smart Home",
+    category: "UI/UX",
+    image: "/assets/smarthome.png",
+    shortDescription:
+      "Smart Home smartphone UI/UX concept led during UNESCO UNITWIN Design Sprint Camp, focusing on intuitive device control and usability.",
+    techStack: ["Figma", "Prototyping", "Design Sprint", "Team Lead"],
+    figma:
+      "https://www.figma.com/design/ocoQe2O2I6Go4nisUiGqZN/SmartHome-UI-UX",
+    figmaEmbed:
+      "https://embed.figma.com/proto/ocoQe2O2I6Go4nisUiGqZN/SmartHome-UI-UX?node-id=287-5082&embed-host=portofolioku",
+    longDescription:
+      "Led a design team at the UNESCO UNITWIN Design Sprint Camp in translating user needs into a functional, responsive Smart Home application interface in Figma. Users can monitor and control home lighting, room temperature, and security in a clean, approachable layout.",
+  },
+  {
+    slug: "sadari-self-checking-diabetes",
+    overline: "Health Tech UI/UX Semi-Finalist • Oct 2025",
+    title: "Sadari",
+    category: "UI/UX",
+    image: "/assets/sadari.png",
+    shortDescription:
+      "Aplikasi Self-Checking untuk Diabetes Melitus: Mitigasi Risiko Komplikasi Dini Melalui Pemantauan Terpersonalisasi.",
+    techStack: ["Figma", "Prototyping", "Health Tech UI/UX"],
+    figma:
+      "https://www.figma.com/design/UvNbpPmaLBEj8m9C9kzxgH/SADARI_Mobile?node-id=0-1",
+    figmaEmbed:
+      "https://embed.figma.com/proto/UvNbpPmaLBEj8m9C9kzxgH/SADARI_Mobile?node-id=14-79&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=6%3A2&show-proto-sidebar=1&embed-host=portofolioku",
+    longDescription:
+      "Aplikasi SADARI dirancang sebagai Semi-Finalist Health Tech UI/UX Design Challenge 2025 untuk membantu manajemen diabetes melitus melalui pencatatan kondisi rutin serta rekomendasi terpersonalisasi guna memitigasi risiko komplikasi dini.",
+  },
+  {
     slug: "emergency-call-web",
     overline: "wireframe",
     title: "Emergency Call Web",
@@ -18,51 +50,18 @@ export const uiUxProjects: Project[] = [
       "Desain wireframe untuk web emergency call yang mengutamakan kenyamanan dan kesesuaian dengan kebutuhan pengguna.",
   },
   {
-    slug: "smart-home",
-    overline: "wireframe",
-    title: "Smart Home",
-    category: "UI/UX",
-    image: "/assets/smarthome.png",
-    shortDescription:
-      "Eksplorasi antarmuka aplikasi Smart Home untuk mengontrol perangkat rumah secara praktis dengan desain modern minimalis.",
-    techStack: ["Figma", "Prototyping"],
-    figma:
-      "https://www.figma.com/design/ocoQe2O2I6Go4nisUiGqZN/SmartHome-UI-UX",
-    figmaEmbed:
-      "https://embed.figma.com/proto/ocoQe2O2I6Go4nisUiGqZN/SmartHome-UI-UX?node-id=287-5082&embed-host=portofolioku",
-    longDescription:
-      "Desain wireframe aplikasi Smart Home yang berfokus pada kemudahan pengguna dalam mengontrol berbagai perangkat rumah seperti lampu, suhu ruangan, dan keamanan. Tampilan dirancang sederhana, intuitif, dan modern agar pengguna dapat memantau serta mengatur kondisi rumah kapan saja dengan nyaman.",
-  },
-  {
-    slug: "sadari-self-checking-diabetes",
-    overline: "wireframe",
-    title: "Sadari",
-    category: "UI/UX",
-    image: "/assets/sadari.png",
-    shortDescription:
-      "Aplikasi Self-Checking untuk Diabetes Melitus: Mitigasi Risiko Komplikasi Dini Melalui Pemantauan Terpersonalisasi",
-    techStack: ["Figma", "Prototyping"],
-    figma:
-      "https://www.figma.com/design/UvNbpPmaLBEj8m9C9kzxgH/SADARI_Mobile?node-id=0-1",
-    figmaEmbed:
-      "https://embed.figma.com/proto/UvNbpPmaLBEj8m9C9kzxgH/SADARI_Mobile?node-id=14-79&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=6%3A2&show-proto-sidebar=1&embed-host=portofolioku",
-    longDescription:
-      "Aplikasi SADARI merupakan sebuah platform yang dirancang untuk mengatasi tantangan utama dalam manajemen diabetes melitus. Dengan fitur-fitur yang memungkinkan pengguna untuk mencatat dan memantau kondisi mereka secara rutin. Aplikasi SADARI ini tidak hanya berfungsi sebagai alat pencatat data, melainkan juga sebagai asisten pribadi yang memberikan umpan balik dan rekomendasi yang disesuaikan. Aplikasi ini berpotensi besar untuk membantu penderita diabetes melitus dalam memitigasi risiko komplikasi dini, meningkatkan kualitas hidup penderita, dan juga berkontribusi pada penurunan angka penderita dan kematian akibat diabetes melitus di Indonesia.",
-  },
-  {
     slug: "student-information-portal-uiux",
     overline: "wireframe",
     title: "Student Information Portal",
     category: "UI/UX",
-    image: "/assets/commingsoon.png",
     shortDescription:
-      "Eksplorasi antarmuka portal mahasiswa untuk mengakses informasi akademik secara mudah dengan desain modern dan terstruktur.",
+      "Eksplorasi antarmuka portal mahasiswa untuk mengakses jadwal, nilai, dokumen akademik, dan layanan kampus secara terstruktur.",
     techStack: ["Figma", "Prototyping"],
     figma:
       "https://www.figma.com/design/1HUUE2XH8gE14r8T6P2Tau/JIU---Student-Information-Portal?node-id=0-1&p=f&t=qWMaqqJKTWkQ9zg2-0",
     figmaEmbed:
       "https://embed.figma.com/proto/1HUUE2XH8gE14r8T6P2Tau/JIU---Student-Information-Portal?node-id=171-4724&p=f&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&embed-host=share",
     longDescription:
-      "Desain wireframe Student Information Portal yang dirancang untuk membantu mahasiswa dalam mengakses berbagai informasi akademik seperti jadwal, nilai, pengumuman, dan data pribadi dalam satu platform terintegrasi. Tampilan dibuat sederhana, terorganisir, dan intuitif agar pengguna dapat dengan cepat menemukan informasi yang dibutuhkan serta meningkatkan efisiensi dalam aktivitas akademik sehari-hari.",
+      "Desain wireframe Student Information Portal yang dirancang untuk membantu mahasiswa mengakses jadwal, nilai, pengumuman, dan layanan kampus dalam satu platform terintegrasi sebelum diimplementasikan menjadi aplikasi web.",
   },
 ];

@@ -12,7 +12,7 @@ export interface Project {
   overline: string;
   title: string;
   category: ProjectCategory;
-  image: string;
+  image?: string;
   shortDescription: string;
   longDescription?: string;
   techStack?: string[];
@@ -22,6 +22,9 @@ export interface Project {
   figmaEmbed?: string;
   challenges?: string;
   solutions?: string;
+  issuer?: string;
+  date?: string;
+  badge?: string;
 }
 
 export const projects: Project[] = [

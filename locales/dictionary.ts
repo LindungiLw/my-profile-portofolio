@@ -8,25 +8,26 @@ export const dictionary = {
       contact: "Contact",
     },
     hero: {
-      role1: "UI/UX",
-      role2: "Designer",
-      subtitle: "UI/UX & Frontend",
-      studentStatus: "Information System Student",
+      role1: "Full-Stack",
+      role2: "& AI Builder",
+      subtitle: "Web • AI • UI/UX • Project Lead",
+      studentStatus: "Information Systems • JIU (Class of 2027)",
     },
     about: {
       sectionNum: "01.",
       title: "About Me",
       greeting: "Hello! I am ",
-      studentStatus: ", a 6th-semester ",
+      studentStatus: ", a final-year ",
       major: "Information Systems",
       at: " student at ",
       university: "Jakarta International University",
-      passion: "I am highly passionate about ",
-      focus1: "UI/UX Design",
+      graduation: " (Expected 2027), based in Bekasi, Indonesia.",
+      passion: "I build ",
+      focus1: "Full-Stack Web & AI/RAG systems",
       focus2:
-        " and web/mobile app development. My main focus is creating digital experiences that not only function well but are also ",
-      focus3: "simple, aesthetic, and highly comfortable",
-      focus4: " to use by the ",
+        " alongside leading technical and product teams. My focus is turning complex workflows into ",
+      focus3: "scalable, practical, and user-centered",
+      focus4: " digital products for every ",
       user: "user.",
       mouseTooltip: "Send 01 data packet!",
 
@@ -35,57 +36,85 @@ export const dictionary = {
       hoverPhoto: "Click to see photo",
       cardTitle: "My Biodata",
       locLabel: "Loc:",
-      locValue: "Indonesia",
-      creativity: "Creativity",
-      logic: "Logic",
+      locValue: "Bekasi, Indonesia",
+      focusLabel: "Focus:",
+      focusValue: "Full-Stack, AI & UI/UX",
+      gradLabel: "Grad:",
+      gradValue: "2027 (JIU)",
+      creativity: "Product & UI/UX",
+      logic: "Full-Stack & AI",
       hello: "Hello World!",
-      ready: "Ready to code & design.",
+      ready: "Building web, AI & products.",
     },
     projects: {
       sectionNum: "02.",
       titleWord1: "My",
       titleWord2: "Projects",
       description:
-        "Building intuitive interfaces and high-performance applications with precision. Here is a collection of my best work.",
-      total: "Total Projects",
+        "From RAG-powered knowledge platforms and university portals to mobile apps, UI/UX prototypes, and national competition awards.",
+      total: "Total Works & Awards",
       hosted: "Live Hosted",
       dragHint: "[ Drag to Rotate ]",
 
       // 3D Phone Screen
-      phoneProfile: "PORTFOLIO PROFILE",
-      phoneTotal: "TOTAL PROJECTS",
-      phoneExplore: "EXPLORE PROJECT →",
+      phoneProfile: "FULL-STACK & AI",
+      phoneTotal: "TOTAL ITEMS",
+      phoneExplore: "EXPLORE WORKSPACE →",
     },
 
     experience: {
       sectionNum: "03.",
       title: "Experience",
 
-      job1_role: "Assistant Library",
-      job1_date: "Ongoing (Present)",
+      job1_role: "Project Lead (Management)",
+      job1_date: "Nov 2026 - Present",
       job1_desc1:
-        "Managed circulation desk and accurately input daily visitor/loan data into the Koha Library System.",
-      job1_desc2: "Organized book inventory and maintained database accuracy.",
-      job1_desc3:
-        "Successfully deployed and managed the hosting for the library's website to ensure reliable online access.",
+        "Leading project coordination and overseeing client website migration to ensure full alignment with project requirements.",
+      job1_desc2:
+        "Managing development and deployment of a mobile application while coordinating team deliverables on schedule.",
 
-      job2_role: "Graphic Design",
-      job2_date: "3 Months Contract",
-      job2_desc1: "Consistently met weekly targets of 7+ designs.",
-      job2_desc2: "Managed and organized digital archives in Google Drive.",
+      job2_role: "Project Lead & Researcher",
+      job2_date: "Nov 2026 - Present",
+      job2_desc1:
+        "Leading a project team researching AI topics and turning concepts into practical solutions from ideation to implementation.",
+      job2_desc2:
+        "Liaising with a researcher from Seoul National University to support team research and project development.",
 
-      job3_role: "IT Design Sprint",
-      job3_date: "2 Weeks Sprint",
+      job3_role: "Founder & Independent Developer",
+      job3_date: "Sep 2026 - Present",
       job3_desc1:
-        "Analyzed device data and designed a structured interface for a Smart Home automation project.",
+        "Developing LODEXI, a web-based management platform for AI knowledge and organizational document management.",
       job3_desc2:
-        "Collaborated with the team to transform complex system logic into a user-friendly layout.",
+        "Building integration between the web application and its underlying RAG processing engine.",
+
+      job4_role: "Full-Stack Web Developer",
+      job4_date: "Sep 2026 - Feb 2027",
+      job4_desc1:
+        "Built the university's Staff Portal website from scratch based on requirements from a faculty supervisor.",
+      job4_desc2:
+        "Implemented organizational profiles, administrative and student information, user role management, and superadmin access.",
+
+      job5_role: "Web & System Developer",
+      job5_date: "Oct 2025 - Dec 2026",
+      job5_desc1:
+        "Developed and implemented the JIU Library website to support digital library services and information access.",
+      job5_desc2:
+        "Designed and built a digital attendance system to manage and record attendance activities.",
+      job5_desc3:
+        "Prepared and configured laptops and systems to support daily library operations.",
+
+      job6_role: "Team Lead & UI/UX Designer",
+      job6_date: "July - Aug 2025",
+      job6_desc1:
+        "Led a team at UNESCO UNITWIN Design Sprint Camp in designing a smartphone application from user needs to functional UI concepts.",
+      job6_desc2:
+        "Directed the UI/UX design process in Figma to deliver responsive, usability-focused interfaces.",
     },
     contact: {
       sectionNum: "04.",
       title: "Let's Connect",
       description:
-        "Have a project offer, questions, or just want to say hi? Feel free to reach out through the platforms below.",
+        "Open to collaborations, software & AI projects, or product discussions. Feel free to reach out through the channels below.",
       leaveReview: "Leave a Review",
       loginPrompt: "Log in with Google to share your thoughts.",
       btnComment: "GIVE COMMENT",
@@ -136,11 +165,12 @@ export const dictionary = {
       uiux: "UI/UX",
       web: "Web",
       mobile: "Mobile",
-      licenses: "Licenses",
+      licenses: "Awards & Certs",
     },
 
     categoryPage: {
       projectsSuffix: "Projects",
+      licensesTitle: "Awards & Certifications",
       subtitlePrefix: "Explore the archive of works in the ",
       subtitleSuffix: " category.",
       emptyState: "New projects are currently in the works...",
@@ -157,7 +187,9 @@ export const dictionary = {
       technologies: "Technologies",
       toolsAndTech: "Tools & Technologies",
       openFullDoc: "Open Full Document",
-      certifications: "Certifications",
+      certifications: "Awards & Certifications",
+      issuerLabel: "Issuer / Organizer",
+      dateLabel: "Date",
     },
   },
   id: {
@@ -168,25 +200,26 @@ export const dictionary = {
       contact: "Kontak",
     },
     hero: {
-      role1: "Desainer",
-      role2: "UI/UX",
-      subtitle: "UI/UX & Frontend",
-      studentStatus: "Mahasiswa Sistem Informasi",
+      role1: "Full-Stack",
+      role2: "& AI Builder",
+      subtitle: "Web • AI • UI/UX • Project Lead",
+      studentStatus: "Sistem Informasi • JIU (Angkatan 2027)",
     },
     about: {
       sectionNum: "01.",
       title: "Tentang Saya",
       greeting: "Halo! Saya ",
-      studentStatus: ", mahasiswa semester 6 jurusan ",
+      studentStatus: ", mahasiswa tingkat akhir jurusan ",
       major: "Sistem Informasi",
       at: " di ",
       university: "Jakarta International University",
-      passion: "Saya sangat tertarik pada dunia ",
-      focus1: "Desain UI/UX",
+      graduation: " (Target Lulus 2027), berdomisili di Bekasi, Indonesia.",
+      passion: "Saya membangun ",
+      focus1: "sistem Web Full-Stack & AI/RAG",
       focus2:
-        " serta pengembangan aplikasi web dan mobile. Fokus utama saya adalah menciptakan pengalaman digital yang tidak hanya berfungsi dengan baik, tetapi juga ",
-      focus3: "sederhana, estetik, dan sangat nyaman",
-      focus4: " digunakan oleh ",
+        " sekaligus memimpin tim pengembangan produk dan riset. Fokus utama saya adalah mengubah alur kerja kompleks menjadi produk digital yang ",
+      focus3: "terstruktur, praktis, dan nyaman",
+      focus4: " digunakan oleh setiap ",
       user: "pengguna.",
       mouseTooltip: "Kirim paket data 01!",
 
@@ -195,56 +228,84 @@ export const dictionary = {
       hoverPhoto: "Klik untuk lihat foto",
       cardTitle: "Biodata Saya",
       locLabel: "Lokasi:",
-      locValue: "Indonesia",
-      creativity: "Kreativitas",
-      logic: "Logika",
+      locValue: "Bekasi, Indonesia",
+      focusLabel: "Fokus:",
+      focusValue: "Full-Stack, AI & UI/UX",
+      gradLabel: "Lulus:",
+      gradValue: "2027 (JIU)",
+      creativity: "Produk & UI/UX",
+      logic: "Full-Stack & AI",
       hello: "Halo Dunia!",
-      ready: "Siap ngoding & desain.",
+      ready: "Membangun web, AI & produk.",
     },
     projects: {
       sectionNum: "02.",
       titleWord1: "Proyek",
       titleWord2: "Saya",
       description:
-        "Membangun antarmuka intuitif dan aplikasi berkinerja tinggi dengan presisi. Berikut adalah kumpulan karya terbaik saya.",
-      total: "Total Proyek",
+        "Mulai dari platform knowledge AI berbasis RAG dan portal kampus hingga aplikasi mobile, prototipe UI/UX, serta prestasi kompetisi nasional.",
+      total: "Total Karya & Prestasi",
       hosted: "Hosting Aktif",
       dragHint: "[ Geser untuk Putar ]",
 
       // Layar HP 3D
-      phoneProfile: "PROFIL PORTOFOLIO",
-      phoneTotal: "TOTAL PROYEK",
-      phoneExplore: "JELAJAHI PROYEK →",
+      phoneProfile: "FULL-STACK & AI",
+      phoneTotal: "TOTAL ITEM",
+      phoneExplore: "JELAJAHI KARYA →",
     },
     experience: {
       sectionNum: "03.",
       title: "Pengalaman",
 
-      job1_role: "Asisten Perpustakaan",
-      job1_date: "Sedang Berlangsung",
+      job1_role: "Project Lead (Management)",
+      job1_date: "Nov 2026 - Sekarang",
       job1_desc1:
-        "Mengelola meja sirkulasi dan memasukkan data pengunjung/peminjaman harian secara akurat ke dalam Sistem Perpustakaan Koha.",
-      job1_desc2: "Mengatur inventaris buku dan menjaga keakuratan basis data.",
-      job1_desc3:
-        "Berhasil melakukan deployment dan mengelola hosting untuk website perpustakaan untuk memastikan akses online yang andal.",
+        "Memimpin koordinasi proyek dan mengawasi migrasi website klien agar selaras dengan kebutuhan proyek.",
+      job1_desc2:
+        "Mengelola pengembangan dan deployment aplikasi mobile serta mengoordinasikan deliverable tim sesuai lini masa.",
 
-      job2_role: "Desain Grafis",
-      job2_date: "Kontrak 3 Bulan",
-      job2_desc1: "Secara konsisten memenuhi target mingguan 7+ desain.",
-      job2_desc2: "Mengelola dan mengatur arsip digital di Google Drive.",
+      job2_role: "Project Lead & Researcher",
+      job2_date: "Nov 2026 - Sekarang",
+      job2_desc1:
+        "Memimpin tim riset topik AI dan mengembangkan ide proyek menjadi solusi praktis dari tahap konsep hingga implementasi.",
+      job2_desc2:
+        "Berkoordinasi dengan peneliti dari Seoul National University untuk mendukung riset dan pengembangan proyek tim.",
 
-      job3_role: "IT Design Sprint",
-      job3_date: "Sprint 2 Minggu",
+      job3_role: "Founder & Independent Developer",
+      job3_date: "Sep 2026 - Sekarang",
       job3_desc1:
-        "Menganalisis data perangkat dan merancang antarmuka terstruktur untuk proyek otomatisasi Smart Home.",
+        "Mengembangkan LODEXI, platform manajemen berbasis web untuk pengelolaan knowledge AI dan dokumen organisasi.",
       job3_desc2:
-        "Berkolaborasi dengan tim untuk mengubah logika sistem yang kompleks menjadi tata letak yang ramah pengguna.",
+        "Membangun integrasi antara aplikasi web dengan engine pemrosesan RAG di balik sistem.",
+
+      job4_role: "Full-Stack Web Developer",
+      job4_date: "Sep 2026 - Feb 2027",
+      job4_desc1:
+        "Membangun website Staff Portal universitas dari nol berdasarkan kebutuhan dan arahan pembimbing fakultas.",
+      job4_desc2:
+        "Mengembangkan profil organisasi, informasi administratif & mahasiswa, manajemen peran pengguna, serta akses superadmin.",
+
+      job5_role: "Web & System Developer",
+      job5_date: "Okt 2025 - Des 2026",
+      job5_desc1:
+        "Mengembangkan dan mengimplementasikan website JIU Library untuk mendukung layanan perpustakaan digital dan akses informasi.",
+      job5_desc2:
+        "Merancang dan membangun sistem absensi digital untuk mencatat serta mengelola aktivitas kehadiran.",
+      job5_desc3:
+        "Menyiapkan dan mengonfigurasi laptop serta sistem operasional harian perpustakaan.",
+
+      job6_role: "Team Lead & UI/UX Designer",
+      job6_date: "Jul - Agu 2025",
+      job6_desc1:
+        "Memimpin tim di UNESCO UNITWIN Design Sprint Camp dalam merancang aplikasi smartphone dari kebutuhan pengguna ke konsep antarmuka fungsional.",
+      job6_desc2:
+        "Mengarahkan proses desain UI/UX di Figma untuk menghasilkan antarmuka responsif yang berfokus pada kegunaan.",
     },
     contact: {
       sectionNum: "04.",
       title: "Mari Terhubung",
       description:
-        "Punya tawaran proyek, pertanyaan, atau sekadar ingin menyapa? Jangan ragu untuk menghubungi saya melalui platform di bawah ini.",
+        "Terbuka untuk kolaborasi, proyek software & AI, maupun diskusi produk. Silakan hubungi saya melalui kanal di bawah ini.",
       leaveReview: "Tinggalkan Ulasan",
       loginPrompt: "Login dengan Google untuk membagikan pendapatmu.",
       btnComment: "BERI KOMENTAR",
@@ -293,10 +354,11 @@ export const dictionary = {
       uiux: "UI/UX",
       web: "Web",
       mobile: "Mobile",
-      licenses: "Lisensi",
+      licenses: "Prestasi & Sertifikat",
     },
     categoryPage: {
       projectsSuffix: "Proyek",
+      licensesTitle: "Prestasi & Sertifikasi",
       subtitlePrefix: "Eksplorasi arsip hasil karya untuk kategori ",
       subtitleSuffix: ".",
       emptyState: "Proyek sedang dimasak...",
@@ -312,7 +374,9 @@ export const dictionary = {
       technologies: "Teknologi",
       toolsAndTech: "Alat & Teknologi",
       openFullDoc: "Buka Dokumen Penuh",
-      certifications: "Sertifikasi",
+      certifications: "Prestasi & Sertifikasi",
+      issuerLabel: "Penyelenggara",
+      dateLabel: "Tanggal",
     },
   },
 } as const;

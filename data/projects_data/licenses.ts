@@ -2,13 +2,85 @@ import type { Project } from "../projects";
 
 export const licensesProjects: Project[] = [
   {
-    slug: "certification-healtech2025-himatif",
-    overline: "Certification",
-    title: "Healtech 2025 - HIMATIF Certification",
+    slug: "award-wia-mia-2026-upnvj",
+    overline: "Award • National Competition",
+    title: '3rd Place — Web in Action (WIA), MIA 2026',
     category: "Licenses",
+    badge: "3rd Place",
+    issuer: 'UPN "Veteran" Jakarta',
+    date: "Nov 2026",
+    shortDescription:
+      'Meraih Juara 3 pada kategori Web in Action (WIA) dalam ajang Multimedia In Action (MIA) 2026 di UPN "Veteran" Jakarta.',
+    longDescription:
+      'Meraih Juara 3 pada kategori Web in Action (WIA) dalam kompetisi Multimedia In Action (MIA) 2026 yang diselenggarakan oleh UPN "Veteran" Jakarta pada November 2026.',
+    github: "#",
+  },
+  {
+    slug: "award-semar-entrepreneur-bmc-2026",
+    overline: "Award • National Competition",
+    title: "6th Place — Semar Entrepreneur BMC Competition 2026",
+    category: "Licenses",
+    badge: "6th Place",
+    issuer: "Universitas Sebelas Maret",
+    date: "Oct 2026",
+    shortDescription:
+      "Meraih peringkat ke-6 dalam Semar Entrepreneur Business Model Canvas Competition 2026 di Universitas Sebelas Maret.",
+    longDescription:
+      "Meraih peringkat ke-6 dalam Semar Entrepreneur Business Model Canvas Competition 2026 yang diselenggarakan oleh Universitas Sebelas Maret pada Oktober 2026.",
+    github: "#",
+  },
+  {
+    slug: "award-tic-8-universitas-jember-2026",
+    overline: "Award • National Competition",
+    title: "2nd Place — Technology Innovative Challenge (TIC) 8.0",
+    category: "Licenses",
+    badge: "2nd Place",
+    issuer: "Faculty of Computer Science, Universitas Jember",
+    date: "Aug 2026",
+    shortDescription:
+      "Meraih Juara 2 dalam Technology Innovative Challenge (TIC) 8.0 oleh Fakultas Ilmu Komputer Universitas Jember.",
+    longDescription:
+      "Meraih Juara 2 pada kompetisi Technology Innovative Challenge (TIC) 8.0 yang diselenggarakan oleh Fakultas Ilmu Komputer, Universitas Jember pada Agustus 2026.",
+    github: "#",
+  },
+  {
+    slug: "certification-juaravibecoding-gdg-2026",
+    overline: "Certification • Google Developer Groups",
+    title: "#JuaraVibeCoding — Certificate of Completion",
+    category: "Licenses",
+    badge: "Completed",
+    issuer: "Google Developer Groups",
+    date: "May 2026",
+    shortDescription:
+      "Sertifikat kelulusan program #JuaraVibeCoding dari Google Developer Groups untuk pengembangan aplikasi berbasis AI.",
+    longDescription:
+      "Certificate of Completion untuk program #JuaraVibeCoding yang diselenggarakan oleh Google Developer Groups pada Mei 2026.",
+    github: "#",
+  },
+  {
+    slug: "certification-aws-academy-cloud-operations",
+    overline: "Certification • Cloud Operations",
+    title: "AWS Academy Cloud Operations — Certificate of Completion",
+    category: "Licenses",
+    badge: "Certified",
+    issuer: "AWS Academy",
+    shortDescription:
+      "Sertifikat penyelesaian pelatihan AWS Academy Cloud Operations mengenai operasional dan pengelolaan layanan cloud AWS.",
+    longDescription:
+      "Certificate of Completion dari AWS Academy Cloud Operations yang mencakup pengelolaan operasional infrastruktur dan layanan cloud AWS.",
+    github: "#",
+  },
+  {
+    slug: "certification-healtech2025-himatif",
+    overline: "Award & Certification",
+    title: "Semi-Finalist — Health Tech UI/UX Design Challenge 2025",
+    category: "Licenses",
+    badge: "Semi-Finalist",
+    issuer: "HIMATIF Competition",
+    date: "Oct 2025",
     image: "/assets/licences/image/healtech.jpg",
     shortDescription:
-      "Sertifikasi resmi dari HIMATIF Competition tentang UI/UX untuk pemahaman dasar teknologi kesehatan.",
+      "Semi-Finalist Health Tech UI/UX Design Challenge 2025 (HIMATIF) untuk solusi desain teknologi kesehatan SADARI.",
     github: "#",
   },
   {
@@ -16,6 +88,7 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "Dermawan Indonesia - Certification",
     category: "Licenses",
+    issuer: "Dermawan Indonesia",
     image: "/assets/licences/image/dermawan.png",
     shortDescription:
       "Sertifikasi resmi dari Dermawan Indonesia tentang pelayanan kesehatan masyarakat.",
@@ -27,6 +100,7 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "DOF Training - Certificate of Completion",
     category: "Licenses",
+    issuer: "Yayasan Plan International Indonesia",
     image: "/assets/licences/image/training.png",
     shortDescription:
       "Sertifikasi resmi dari Yayasan Plan International Indonesia tentang pelatihan Berinovasi dengan AI.",
@@ -38,6 +112,8 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "Certification NGET Workshop 2024",
     category: "Licenses",
+    issuer: "UNESCO UNITWIN",
+    date: "2024",
     image: "/assets/licences/image/nget_2024.jpeg",
     shortDescription:
       "Sertifikasi resmi dari UNESCO UNITWIN tentang NGET Workshop 2024.",
@@ -49,6 +125,7 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "Certification Python Camp",
     category: "Licenses",
+    issuer: "JIU & HGU",
     image: "/assets/licences/image/python_camp.jpeg",
     shortDescription: "Sertifikasi resmi dari JIU and HGU tentang Python Camp.",
     github: "#",
@@ -59,6 +136,8 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "Certification ESL 2024",
     category: "Licenses",
+    issuer: "BLC",
+    date: "2024",
     image: "/assets/licences/image/esl.jpeg",
     shortDescription: "Sertifikasi resmi dari BLC tentang ESL.",
     github: "#",
@@ -69,6 +148,8 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "Certification JIU CUP 2024",
     category: "Licenses",
+    issuer: "Jakarta International University",
+    date: "2024",
     image: "/assets/licences/image/jiu-cup.jpeg",
     shortDescription:
       "Sertifikasi resmi dari JIU CUP sebagai committee dalam kompetisi JIU CUP 2024.",
@@ -80,9 +161,11 @@ export const licensesProjects: Project[] = [
     overline: "Certification",
     title: "Certification Design Sprint Camp",
     category: "Licenses",
+    issuer: "Handong Global University & JIU",
+    date: "Aug 2025",
     image: "/assets/licences/image/design-sprint-camp.jpeg",
     shortDescription:
-      "Sertifikasi resmi dari Handong Global University and Jakarta International University tentang Design Sprint Camp.",
+      "Sertifikasi resmi dari Handong Global University dan Jakarta International University untuk Design Sprint Camp.",
     github: "#",
     external: "/assets/licences/pdf/design-sprint-camp.pdf",
   },
