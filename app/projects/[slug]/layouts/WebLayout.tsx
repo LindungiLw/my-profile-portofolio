@@ -19,6 +19,9 @@ export default function WebLayout({ p }: { p: Project }) {
       />
 
       <div className="max-w-4xl mx-auto animate-fade-in">
+        <p className="text-primary font-mono text-xs uppercase tracking-widest mb-3">
+          {p.overline}
+        </p>
         <h1 className="text-4xl md:text-7xl font-bold text-textMain mb-8 leading-tight">
           {p.title}
         </h1>
@@ -49,16 +52,18 @@ export default function WebLayout({ p }: { p: Project }) {
           </div>
         )}
 
-        <div className="mb-12 rounded-xl overflow-hidden border border-surface-light shadow-2xl bg-surface">
-          <Image
-            src={p.image}
-            alt={p.title}
-            width={1200}
-            height={750}
-            sizes="(max-width: 1024px) 100vw, 896px"
-            className="w-full h-auto object-cover"
-          />
-        </div>
+        {p.image && (
+          <div className="mb-12 rounded-xl overflow-hidden border border-surface-light shadow-2xl bg-surface">
+            <Image
+              src={p.image}
+              alt={p.title}
+              width={1200}
+              height={750}
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div className="space-y-8 md:col-span-2">

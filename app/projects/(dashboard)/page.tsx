@@ -105,7 +105,7 @@ export default function OverviewPage() {
       color: "#8B5CF6",
     },
     {
-      name: "Licenses",
+      name: t("dashboard.licenses"),
       value: projects.filter((p) => p.category === "Licenses").length,
       color: "#10B981",
     },

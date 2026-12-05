@@ -19,16 +19,18 @@ export default function StandardLayout({ p }: { p: Project }) {
           {p.title}
         </h1>
 
-        <div className="mb-12 rounded-xl overflow-hidden border border-surface-light bg-surface">
-          <Image
-            src={p.image}
-            alt={p.title}
-            width={1200}
-            height={750}
-            sizes="(max-width: 1024px) 100vw, 896px"
-            className="w-full h-auto object-cover"
-          />
-        </div>
+        {p.image && (
+          <div className="mb-12 rounded-xl overflow-hidden border border-surface-light bg-surface">
+            <Image
+              src={p.image}
+              alt={p.title}
+              width={1200}
+              height={750}
+              sizes="(max-width: 1024px) 100vw, 896px"
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        )}
 
         <section>
           <h2 className="text-primary font-mono text-xs mb-4 uppercase tracking-widest">
