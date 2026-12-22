@@ -25,6 +25,8 @@ export interface Project {
   issuer?: string;
   date?: string;
   badge?: string;
+  featured?: boolean;
+  kind?: "award" | "certification";
 }
 
 export const projects: Project[] = [

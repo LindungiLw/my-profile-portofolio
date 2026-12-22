@@ -3,22 +3,32 @@ import type { Project } from "../projects";
 export const webProjects: Project[] = [
   {
     slug: "lodexi-ai-knowledge-platform",
-    overline: "AI & RAG Platform • Sep 2026 – Present",
+    overline: "Multi-Tenant RAG Control Plane",
     title: "LODEXI",
     category: "Web",
+    date: "Sep 2026 - Present",
+    featured: true,
     shortDescription:
-      "Web-based platform for AI knowledge management and organizational documents, integrated directly with an underlying RAG processing engine.",
-    techStack: ["Web Platform", "RAG Engine", "LLM APIs", "PostgreSQL (pgvector)"],
+      "Multi-tenant RAG control plane built with Laravel and PostgreSQL (pgvector), turning isolated internal documents into page-cited AI assistants across six channels.",
+    techStack: [
+      "Laravel",
+      "PostgreSQL (pgvector)",
+      "Laravel Sanctum",
+      "RAG Engine",
+      "Omnichannel Webhooks",
+    ],
     github: "#",
-    external: "#",
+    external: "https://lodexi.site",
     longDescription:
-      "LODEXI is an independent software project built to help teams organize internal knowledge and organizational documents for AI workflows. The platform bridges a structured web management interface with a Retrieval-Augmented Generation (RAG) processing engine so documents can be indexed, retrieved, and queried reliably.",
+      "LODEXI (lodexi.site) is a single-host, multi-tenant Retrieval-Augmented Generation (RAG) control plane built on Laravel and PostgreSQL pgvector (HNSW). Organizations can keep projects isolated per workspace, trace ingestion from document chunking and vector embeddings to page-cited answers via Laravel Sanctum APIs, and deploy grounded assistants across six native channels: Website Embed Widget (/widget.js), Public Helpdesk Portal, WhatsApp Business, Telegram Bot, Google Chat Spaces, and Slack or custom HMAC webhooks.",
   },
   {
     slug: "jiu-staff-portal",
-    overline: "Full-Stack Web System • Sep 2026 – Feb 2027",
+    overline: "Full-Stack Web System",
     title: "JIU Staff Portal",
     category: "Web",
+    date: "Sep 2026 - Feb 2027",
+    featured: true,
     shortDescription:
       "University Staff Portal built from scratch featuring organizational profiles, administrative and student records, role management, and superadmin access.",
     techStack: ["Full-Stack Web", "Role Management", "Superadmin RBAC", "Database"],
@@ -29,9 +39,10 @@ export const webProjects: Project[] = [
   },
   {
     slug: "campus-dormitory-services-platform",
-    overline: "Product & Full-Stack • Aug 2026",
+    overline: "Product & Full-Stack",
     title: "Campus & Dormitory Services Platform",
     category: "Web",
+    date: "Aug 2026",
     shortDescription:
       "Student-service platform covering cafeteria meal check-ins, digital exit permissions, borrowing workflows, and a student marketplace.",
     techStack: ["Product Development", "Workflow Automation", "AI-Assisted Dev"],
@@ -42,9 +53,10 @@ export const webProjects: Project[] = [
   },
   {
     slug: "student-information-portal-web",
-    overline: "Academic Portal & SSO • May – Jun 2026",
+    overline: "Academic Portal & SSO",
     title: "JIU Student Information Portal",
     category: "Web",
+    date: "May - Jun 2026",
     shortDescription:
       "Centralized student portal providing access to academic schedules, department documents, scholarship info, campus services, and Google OAuth SSO.",
     techStack: ["Web Development", "Google OAuth SSO", "Academic Services"],
@@ -55,15 +67,16 @@ export const webProjects: Project[] = [
   },
   {
     slug: "jiu-library-website",
-    overline: "Digital Library System • Oct 2025 – Dec 2026",
+    overline: "Digital Library System",
     title: "JIU Library Website",
     category: "Web",
+    date: "Oct 2025 - Dec 2026",
     image: "/assets/jiulibrary.png",
     shortDescription:
       "University digital library platform providing centralized access to book catalogs, academic resources, and library services for students and staff.",
     techStack: ["HTML", "CSS", "JavaScript", "Digital Attendance"],
     github: "https://github.com/LindungiLw/jiulibrary_web",
-    external: "https://jiulibrary.ac/",
+    external: "https://library.jiu.ac/",
     longDescription:
       "Developed and implemented the JIU Library website to support digital library services and academic information access. Paired with a custom digital attendance system and operational workstation setup to streamline daily library services.",
   },
@@ -83,16 +96,16 @@ export const webProjects: Project[] = [
   {
     slug: "vigenere-cipher",
     overline: "Cryptography Web Tool",
-    title: "Vigenère Cipher",
+    title: "Vigenere Cipher",
     category: "Web",
     image: "/assets/vigenerecipher.png",
     shortDescription:
-      "A web-based tool for encrypting and decrypting text using the Vigenère Cipher algorithm in a simple and interactive interface.",
+      "A web-based tool for encrypting and decrypting text using the Vigenere Cipher algorithm in a simple and interactive interface.",
     techStack: ["HTML", "CSS", "JavaScript"],
     github: "#",
     external: "#",
     longDescription:
-      "This project is a web implementation of the Vigenère Cipher, a classic encryption technique in cryptography. Users can input plain text and a key to generate encrypted messages, as well as decrypt encoded text easily. The interface is designed to be intuitive for learning and demonstrating encryption concepts.",
+      "This project is a web implementation of the Vigenere Cipher, a classic encryption technique in cryptography. Users can input plain text and a key to generate encrypted messages, as well as decrypt encoded text easily.",
   },
   {
     slug: "jiu-pingpong26",
@@ -106,7 +119,7 @@ export const webProjects: Project[] = [
     github: "#",
     external: "#",
     longDescription:
-      "JIU Pingpong 26 is a web application designed to support the organization of table tennis activities and events. It provides information about match schedules, participants, and event details in a structured and accessible way.",
+      "JIU Pingpong 26 is a web application designed to support the organization of table tennis activities and events. It provides match schedules, participant rosters, and event details in an accessible format.",
   },
   {
     slug: "naskala-baca",
@@ -120,6 +133,6 @@ export const webProjects: Project[] = [
     github: "#",
     external: "#",
     longDescription:
-      "Naskala Baca is a web-based reading platform designed to make written content more accessible and engaging. Users can explore various types of texts in a clean interface focused on readability and digital literacy.",
+      "Naskala Baca is a web-based reading platform designed to make written content more accessible. Users can explore various types of texts in a clean interface focused on readability and digital literacy.",
   },
 ];
