@@ -1,165 +1,216 @@
 // components/Experience.tsx
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
+interface ExperienceItem {
+  id: number;
+  date: string;
+  company: string;
+  role: string;
+  tags: string[];
+  descriptions: string[];
+  relatedLinks?: { title: string; meta: string; href: string }[];
+}
+
 export const Experience = () => {
-  const [expandedId, setExpandedId] = useState<number | null>(null);
   const { t } = useLanguage();
 
-  const toggleExpand = (id: number) => {
-    setExpandedId((prev) => (prev === id ? null : id));
-  };
-
-  const experiences = [
+  const experiences: ExperienceItem[] = [
     {
       id: 1,
-      role: t("experience.job1_role"),
-      company: "KeyTech Learning",
       date: t("experience.job1_date"),
-      description: [t("experience.job1_desc1"), t("experience.job1_desc2")],
-      tech: ["Project Management", "Website Migration", "Mobile Deployment"],
+      company: "KeyTech Learning",
+      role: t("experience.job1_role"),
+      tags: ["Project Management", "Web Migration", "Mobile Deployment"],
+      descriptions: [t("experience.job1_desc1"), t("experience.job1_desc2")],
     },
     {
       id: 2,
-      role: t("experience.job2_role"),
-      company: "JIU AI Research Club",
       date: t("experience.job2_date"),
-      description: [t("experience.job2_desc1"), t("experience.job2_desc2")],
-      tech: ["AI Research", "Team Leadership", "Seoul National Univ. Liaison"],
+      company: "JIU AI Research Club",
+      role: t("experience.job2_role"),
+      tags: ["AI Research", "Team Leadership", "SNU Liaison"],
+      descriptions: [t("experience.job2_desc1"), t("experience.job2_desc2")],
     },
     {
       id: 3,
-      role: t("experience.job3_role"),
-      company: "LODEXI (Personal Software Project)",
       date: t("experience.job3_date"),
-      description: [t("experience.job3_desc1"), t("experience.job3_desc2")],
-      tech: ["Web Platform", "RAG Engine", "AI Knowledge Management"],
+      company: "LODEXI",
+      role: t("experience.job3_role"),
+      tags: ["Laravel", "PostgreSQL (pgvector)", "Multi-Tenant RAG"],
+      descriptions: [t("experience.job3_desc1"), t("experience.job3_desc2")],
+      relatedLinks: [
+        {
+          title: "lodexi.site (Live Platform)",
+          meta: "MULTI-TENANT RAG CONTROL PLANE",
+          href: "https://lodexi.site",
+        },
+        {
+          title: "LODEXI Case Overview",
+          meta: "ARCHITECTURE & DETAILS",
+          href: "/projects/lodexi-ai-knowledge-platform",
+        },
+      ],
     },
     {
       id: 4,
-      role: t("experience.job4_role"),
-      company: "JIU Staff Portal",
       date: t("experience.job4_date"),
-      description: [t("experience.job4_desc1"), t("experience.job4_desc2")],
-      tech: ["Full-Stack Web", "Role Management", "Superadmin Access"],
+      company: "JIU Staff Portal",
+      role: t("experience.job4_role"),
+      tags: ["Full-Stack Web", "Role Management", "Superadmin RBAC"],
+      descriptions: [t("experience.job4_desc1"), t("experience.job4_desc2")],
+      relatedLinks: [
+        {
+          title: "JIU Staff Portal Case Overview",
+          meta: "UNIVERSITY SYSTEM",
+          href: "/projects/jiu-staff-portal",
+        },
+      ],
     },
     {
       id: 5,
-      role: t("experience.job5_role"),
-      company: "JIU Library",
       date: t("experience.job5_date"),
-      description: [
-        t("experience.job5_desc1"),
-        t("experience.job5_desc2"),
-        t("experience.job5_desc3"),
+      company: "JIU Library",
+      role: t("experience.job5_role"),
+      tags: ["Web Development", "Attendance System", "Operations"],
+      descriptions: [t("experience.job5_desc1"), t("experience.job5_desc2")],
+      relatedLinks: [
+        {
+          title: "library.jiu.ac (Live Site)",
+          meta: "DIGITAL LIBRARY PORTAL",
+          href: "https://library.jiu.ac/",
+        },
+        {
+          title: "JIU Library Case Overview",
+          meta: "ARCHITECTURE & DETAILS",
+          href: "/projects/jiu-library-website",
+        },
       ],
-      tech: ["Library Website", "Digital Attendance", "System Setup"],
     },
     {
       id: 6,
-      role: t("experience.job6_role"),
-      company: "UNESCO UNITWIN Design Sprint Camp",
       date: t("experience.job6_date"),
-      description: [t("experience.job6_desc1"), t("experience.job6_desc2")],
-      tech: ["Figma", "UI/UX Design", "Team Leadership"],
+      company: "UNESCO UNITWIN Design Sprint Camp",
+      role: t("experience.job6_role"),
+      tags: ["Figma", "UI/UX Design", "Design Sprint"],
+      descriptions: [t("experience.job6_desc1"), t("experience.job6_desc2")],
+      relatedLinks: [
+        {
+          title: "Smart Home Mobile Application Prototype",
+          meta: "FIGMA PROTOTYPE",
+          href: "/projects/smart-home",
+        },
+      ],
     },
   ];
 
   return (
     <section
       id="experience"
-      className="py-12 md:py-16 scroll-mt-20 w-full px-4 md:px-6 relative z-40 overflow-hidden"
+      className="w-full scroll-mt-16 border-b border-surface-light bg-main"
     >
-      <div className="max-w-3xl mx-auto">
-        <div className="flex items-center w-full mb-8 flex-wrap md:flex-nowrap gap-2 md:gap-0">
-          <h2 className="text-3xl md:text-5xl font-bold text-textMain flex items-center">
-            <span className="text-secondary font-mono text-2xl md:text-4xl mr-3">
+      <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
+        <div className="border-b border-surface-light pb-4 mb-2">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.02em] text-textMain uppercase">
+            <span className="font-mono text-primary mr-2">
               {t("experience.sectionNum")}
             </span>
             {t("experience.title")}
           </h2>
-          <div className="h-[1px] bg-surface-light flex-grow md:ml-6 mt-2 opacity-40 w-full md:w-auto" />
         </div>
 
-        <div className="space-y-3 md:space-y-4">
-          {experiences.map((exp) => {
-            const isExpanded = expandedId === exp.id;
-            return (
-              <div
-                key={exp.id}
-                className={`group overflow-hidden rounded-xl border transition-all duration-500 ${
-                  isExpanded
-                    ? "bg-surface border-primary/40 shadow-lg"
-                    : "bg-surface/35 border-surface-light/40 hover:border-textMuted/50"
-                }`}
-              >
-                <button
-                  type="button"
-                  aria-expanded={isExpanded}
-                  onClick={() => toggleExpand(exp.id)}
-                  className="w-full text-left p-4 md:p-6 flex items-center justify-between cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/40 rounded-xl"
-                >
-                  <div className="flex-grow pr-3">
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-1">
-                      <h3
-                        className={`text-base md:text-lg font-bold transition-colors duration-300 ${isExpanded ? "text-primary" : "text-textMain"}`}
-                      >
-                        {exp.role}
-                      </h3>
-                      <span className="text-textMuted font-mono text-[10px] md:text-xs">
-                        {exp.date}
-                      </span>
-                    </div>
-                    <p className="text-secondary font-mono text-[10px] uppercase tracking-widest mt-1">
-                      @ {exp.company}
-                    </p>
-                  </div>
-                  <div
-                    aria-hidden="true"
-                    className={`flex-shrink-0 w-8 h-8 rounded-full border border-surface-light flex items-center justify-center transition-all duration-500 ${isExpanded ? "rotate-180 border-primary bg-primary/10" : ""}`}
-                  >
-                    <span
-                      className={`text-xl leading-none transition-colors ${isExpanded ? "text-primary" : "text-textMuted"}`}
-                    >
-                      {isExpanded ? "−" : "+"}
-                    </span>
-                  </div>
-                </button>
+        <div className="divide-y divide-surface-light">
+          {experiences.map((exp) => (
+            <article
+              key={exp.id}
+              className="py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+            >
+              <div className="md:col-span-2 font-mono text-xs text-textMuted tabular-nums pt-1">
+                {exp.date}
+              </div>
 
-                <div
-                  className={`transition-all duration-500 ease-in-out px-4 md:px-6 overflow-hidden ${isExpanded ? "max-h-[500px] pb-5 md:pb-6 opacity-100" : "max-h-0 opacity-0"}`}
-                >
-                  <div className="pt-3 md:pt-4 border-t border-surface-light/30">
-                    <ul className="space-y-2 mb-4">
-                      {exp.description.map((desc, i) => (
-                        <li
-                          key={i}
-                          className="flex items-start text-textMuted text-xs md:text-sm leading-relaxed"
-                        >
-                          <span className="text-primary mr-2 mt-1 text-[8px]">
-                            ▶
-                          </span>
-                          {desc}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-1.5 mt-4">
-                      {exp.tech.map((techItem, i) => (
-                        <span
-                          key={i}
-                          className="px-2 py-1 text-[10px] font-mono text-primary bg-primary/5 rounded border border-primary/15"
-                        >
-                          {techItem}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+              <div className="md:col-span-4 space-y-3">
+                <div>
+                  <h3 className="text-lg font-semibold text-textMain leading-snug">
+                    {exp.company}
+                  </h3>
+                  <p className="text-sm text-primary font-medium mt-0.5">
+                    {exp.role}
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {exp.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 text-[11px] font-mono text-textMuted border border-[#D4D4D8] rounded-full bg-main"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
               </div>
-            );
-          })}
+
+              <div className="md:col-span-6 space-y-4">
+                <ul className="space-y-2 text-sm md:text-[15px] text-textMuted leading-relaxed">
+                  {exp.descriptions.map((desc, idx) => (
+                    <li key={idx}>{desc}</li>
+                  ))}
+                </ul>
+
+                {exp.relatedLinks && exp.relatedLinks.length > 0 && (
+                  <div className="border border-surface-light bg-surface/40 divide-y divide-surface-light">
+                    {exp.relatedLinks.map((item) => {
+                      const isExternal = item.href.startsWith("http");
+                      const itemClassName =
+                        "flex items-center justify-between gap-4 px-4 py-3 hover:bg-surface transition-colors group";
+                      const content = (
+                        <>
+                          <div>
+                            <p className="text-sm font-medium text-textMain group-hover:text-primary transition-colors">
+                              {item.title}
+                            </p>
+                            <p className="font-mono text-[10px] tracking-wider text-textMuted uppercase mt-0.5">
+                              {item.meta}
+                            </p>
+                          </div>
+                          <span
+                            aria-hidden="true"
+                            className="font-mono text-xs text-primary"
+                          >
+                            ↗
+                          </span>
+                        </>
+                      );
+
+                      return isExternal ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={itemClassName}
+                        >
+                          {content}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={itemClassName}
+                        >
+                          {content}
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
