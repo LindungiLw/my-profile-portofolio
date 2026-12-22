@@ -5,6 +5,15 @@ interface GitHubRepoNode {
   stargazerCount: number;
 }
 
+interface GitHubRestUser {
+  public_repos: number;
+}
+
+interface GitHubRestRepo {
+  stargazers_count: number;
+  fork: boolean;
+}
+
 interface ContributionDay {
   date: string;
   contributionCount: number;
@@ -47,15 +56,58 @@ const MONTH_NAMES = [
   "Dec",
 ];
 
+async function fetchPublicGitHubFallback(username: string) {
+  const headers = { Accept: "application/vnd.github+json" };
+  const [userRes, reposRes] = await Promise.all([
+    fetch(`https://api.github.com/users/${encodeURIComponent(username)}`, {
+      headers,
+      next: { revalidate: 3600 },
+    }),
+    fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}/repos?per_page=100&type=owner`,
+      { headers, next: { revalidate: 3600 } },
+    ),
+  ]);
+
+  if (!userRes.ok) {
+    throw new Error(`GitHub REST user responded with ${userRes.status}`);
+  }
+
+  const userData = (await userRes.json()) as GitHubRestUser;
+  const reposData = reposRes.ok
+    ? ((await reposRes.json()) as GitHubRestRepo[])
+    : [];
+
+  const nonForkRepos = reposData.filter((repo) => !repo.fork);
+  const totalStars = nonForkRepos.reduce(
+    (acc, repo) => acc + (repo.stargazers_count || 0),
+    0,
+  );
+
+  return {
+    repos: userData.public_repos ?? nonForkRepos.length,
+    stars: totalStars,
+    totalCommits: null,
+    graphData: [],
+    limited: true,
+  };
+}
+
 export async function GET() {
   const GITHUB_TOKEN = process.env.GITHUB_TOKEN;
-  const GITHUB_USERNAME = process.env.GITHUB_USERNAME;
+  const GITHUB_USERNAME = process.env.GITHUB_USERNAME || "LindungiLw";
 
-  if (!GITHUB_TOKEN || !GITHUB_USERNAME) {
-    return NextResponse.json(
-      { error: "GitHub credentials are not configured" },
-      { status: 500 },
-    );
+  if (!GITHUB_TOKEN) {
+    try {
+      const fallback = await fetchPublicGitHubFallback(GITHUB_USERNAME);
+      return NextResponse.json(fallback);
+    } catch (error) {
+      console.error("GitHub REST fallback error:", error);
+      return NextResponse.json(
+        { error: "Failed to fetch GitHub statistics" },
+        { status: 500 },
+      );
+    }
   }
 
   const query = `
@@ -93,6 +145,11 @@ export async function GET() {
       next: { revalidate: 3600 },
     });
 
+    if (response.status === 401 || response.status === 403) {
+      const fallback = await fetchPublicGitHubFallback(GITHUB_USERNAME);
+      return NextResponse.json(fallback);
+    }
+
     if (!response.ok) {
       throw new Error(`GitHub GraphQL responded with ${response.status}`);
     }
@@ -113,11 +170,10 @@ export async function GET() {
     const calendar = user.contributionsCollection.contributionCalendar;
     const totalContributions = calendar.totalContributions || 0;
 
-    // Aggregate actual contributions per YYYY-MM from GitHub calendar weeks
     const monthlyTotals = new Map<string, number>();
     for (const week of calendar.weeks) {
       for (const day of week.contributionDays) {
-        const monthKey = day.date.slice(0, 7); // YYYY-MM
+        const monthKey = day.date.slice(0, 7);
         monthlyTotals.set(
           monthKey,
           (monthlyTotals.get(monthKey) ?? 0) + day.contributionCount,
@@ -145,12 +201,18 @@ export async function GET() {
       stars: totalStars,
       totalCommits: totalContributions,
       graphData,
+      limited: false,
     });
   } catch (error) {
     console.error("GitHub API Error:", error);
-    return NextResponse.json(
-      { error: "Failed to fetch GitHub statistics" },
-      { status: 500 },
-    );
+    try {
+      const fallback = await fetchPublicGitHubFallback(GITHUB_USERNAME);
+      return NextResponse.json(fallback);
+    } catch {
+      return NextResponse.json(
+        { error: "Failed to fetch GitHub statistics" },
+        { status: 500 },
+      );
+    }
   }
 }
