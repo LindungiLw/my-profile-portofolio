@@ -1,40 +1,15 @@
 @import "tailwindcss";
 
-/* ========================================================
-   1. DEFINISI WARNA TEMA (CSS VARIABLES)
-   ======================================================== */
 @layer base {
-  /* TEMA 1: NAVY TEAL (Default) */
   :root {
-    --bg-main: #0a192f;
-    --bg-surface: #112240;
-    --bg-surface-light: #233554;
-    --text-main: #e6f1ff;
-    --text-muted: #8892b0;
-    --accent-primary: #64ffda; /* Teal */
-    --accent-secondary: #ff5722; /* Orange */
-  }
-
-  /* TEMA 2: CYBERPUNK NEON */
-  [data-theme="cyberpunk"] {
-    --bg-main: #090212;
-    --bg-surface: #1c0b3b;
-    --bg-surface-light: #321b63;
-    --text-main: #ffffff;
-    --text-muted: #b8a6d9;
-    --accent-primary: #ff00ff; /* Neon Pink */
-    --accent-secondary: #00ffff; /* Cyan */
-  }
-
-  /* TEMA 3: MATRIX HACKER */
-  [data-theme="matrix"] {
-    --bg-main: #000000;
-    --bg-surface: #0a140a;
-    --bg-surface-light: #162e16;
-    --text-main: #ccffcc;
-    --text-muted: #66b366;
-    --accent-primary: #00ff00; /* Matrix Green */
-    --accent-secondary: #ffcc00; /* Yellow */
+    --bg-main: #ffffff;
+    --bg-surface: #f4f4f5;
+    --border-hairline: #e4e4e7;
+    --border-strong: #71717a;
+    --text-main: #111111;
+    --text-muted: #52525b;
+    --accent-primary: #0f766e;
+    --accent-hover: #115e59;
   }
 
   html {
@@ -44,59 +19,61 @@
   body {
     background-color: var(--bg-main);
     color: var(--text-muted);
+    caret-color: var(--accent-primary);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition:
-      background-color 0.4s ease,
-      color 0.4s ease;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
   }
 
   ::selection {
-    background-color: var(--bg-surface-light);
-    color: var(--accent-primary);
+    background-color: #ccfbf1;
+    color: #111111;
   }
 
   ::-webkit-scrollbar {
     width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
     background: var(--bg-main);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--bg-surface);
-    border-radius: 10px;
-    border: 1px solid var(--bg-surface-light);
+    background: #d4d4d8;
+    border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: var(--accent-primary);
+    background: var(--border-strong);
   }
 }
 
-/* ========================================================
-   2. DAFTARKAN VARIABEL KE TAILWIND V4
-   ======================================================== */
 @theme {
   --color-main: var(--bg-main);
   --color-surface: var(--bg-surface);
-  --color-surface-light: var(--bg-surface-light);
+  --color-surface-light: var(--border-hairline);
   --color-textMain: var(--text-main);
   --color-textMuted: var(--text-muted);
   --color-primary: var(--accent-primary);
-  --color-secondary: var(--accent-secondary);
+  --color-secondary: var(--accent-hover);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-script: var(--font-dancing-script), cursive;
-}
-
-/* ========================================================
-   3. ANIMASI CUSTOM
-   ======================================================== */
-.animate-fade-in {
-  animation: fade-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -107,35 +84,15 @@
   scrollbar-width: none;
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-fade-in,
-  .animate-fade-in-up,
-  .animate-pulse,
-  .animate-bounce,
-  .animate-ping {
-    animation: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
