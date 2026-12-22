@@ -1,148 +1,22 @@
 // components/Navigation.tsx
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 
 const navRoutes = [
-  { key: "about", href: "#about" },
-  { key: "projects", href: "#projects" },
-  { key: "experience", href: "#experience" },
-  { key: "contact", href: "#contact" },
+  { key: "about", num: "01", href: "#about" },
+  { key: "experience", num: "02", href: "#experience" },
+  { key: "projects", num: "03", href: "#projects" },
+  { key: "awards", num: "04", href: "#awards" },
+  { key: "contact", num: "05", href: "#contact" },
 ] as const;
-
-interface CyberNavItemProps {
-  itemKey: string;
-  href: string;
-  index: number;
-  isActive: boolean;
-  onClick: () => void;
-}
-
-const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ!@#$%^&*";
-
-const CyberNavItem = ({
-  itemKey,
-  href,
-  index,
-  isActive,
-  onClick,
-}: CyberNavItemProps) => {
-  const { t } = useLanguage();
-  const itemName = t(`nav.${itemKey}`);
-  const [scrambledText, setScrambledText] = useState<string | null>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const itemRef = useRef<HTMLAnchorElement>(null);
-  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const clearScramble = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = null;
-    }
-  };
-
-  useEffect(() => clearScramble, []);
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!itemRef.current) return;
-    const rect = itemRef.current.getBoundingClientRect();
-    setPosition({
-      x: (e.clientX - rect.left - rect.width / 2) * 0.2,
-      y: (e.clientY - rect.top - rect.height / 2) * 0.2,
-    });
-  };
-
-  const triggerGlitch = () => {
-    clearScramble();
-    let iteration = 0;
-
-    intervalRef.current = setInterval(() => {
-      setScrambledText(
-        itemName
-          .split("")
-          .map((_, i) =>
-            i < iteration
-              ? itemName[i]
-              : SCRAMBLE_CHARS[
-                  Math.floor(Math.random() * SCRAMBLE_CHARS.length)
-                ],
-          )
-          .join(""),
-      );
-
-      if (iteration >= itemName.length) {
-        clearScramble();
-        setScrambledText(null);
-      }
-      iteration += 1 / 3;
-    }, 30);
-  };
-
-  const isGlitching = scrambledText !== null;
-  const displayText = scrambledText ?? itemName;
-
-  return (
-    <Link
-      href={href}
-      ref={itemRef}
-      onClick={onClick}
-      onMouseEnter={triggerGlitch}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={() => {
-        clearScramble();
-        setPosition({ x: 0, y: 0 });
-        setScrambledText(null);
-      }}
-      className="group relative flex items-center gap-2 text-sm font-medium uppercase tracking-widest cursor-pointer p-4 -m-4 transition-transform ease-out"
-      style={{
-        transform: `translate(${position.x}px, ${position.y}px)`,
-        transitionDuration: position.x === 0 ? "300ms" : "50ms",
-      }}
-    >
-      <span
-        className={`font-mono text-primary transition-all duration-300 ${isActive ? "opacity-100 translate-x-0" : "opacity-0 translate-x-3"}`}
-      >
-        {"<"}
-      </span>
-      <span
-        className={`transition-colors duration-300 relative z-10 ${isActive ? "text-primary" : "text-textMuted group-hover:text-textMain"}`}
-        style={{
-          textShadow: isGlitching
-            ? "2px 0px 0px rgba(255,0,80,0.8), -2px 0px 0px rgba(0,255,255,0.8)"
-            : "none",
-        }}
-      >
-        <span className="text-primary text-xs font-mono opacity-70 mr-2">
-          0{index + 1}.
-        </span>
-        {displayText}
-      </span>
-      <span
-        className={`font-mono text-primary transition-all duration-300 ${isActive ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-3"}`}
-      >
-        {">"}
-      </span>
-      <div
-        className={`absolute inset-0 bg-primary/10 blur-md rounded-lg transition-opacity duration-300 -z-10 ${isGlitching ? "opacity-100" : "opacity-0"}`}
-      />
-    </Link>
-  );
-};
 
 export const Navigation = () => {
   const [activeItem, setActiveItem] = useState<string>("about");
-  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { t } = useLanguage();
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const { lang, toggleLang, t } = useLanguage();
 
   useEffect(() => {
     const sections = navRoutes
@@ -159,7 +33,7 @@ export const Navigation = () => {
           }
         }
       },
-      { rootMargin: "-35% 0px -50% 0px", threshold: 0.05 },
+      { rootMargin: "-30% 0px -55% 0px", threshold: 0.05 },
     );
 
     sections.forEach((sec) => observer.observe(sec));
@@ -168,101 +42,120 @@ export const Navigation = () => {
 
   useEffect(() => {
     document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [isMobileMenuOpen]);
 
   return (
     <>
-      <header
-        className={`fixed top-0 z-50 w-full transition-all duration-500 ${isScrolled ? "bg-main/90 backdrop-blur-md shadow-lg shadow-black/40 py-3 border-b border-primary/10" : "bg-transparent py-6"}`}
-      >
-        <div className="mx-auto flex max-w-5xl items-start justify-between px-6 md:px-12">
+      <header className="sticky top-0 z-50 w-full bg-main/95 backdrop-blur-sm border-b border-surface-light">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 md:px-10 h-16">
           <Link
             href="/"
-            aria-label="Rahma Lindungi Laowo Home"
-            className="group flex flex-col cursor-pointer mt-1 z-50"
+            className="font-mono text-sm font-semibold tracking-tight text-textMain hover:text-primary transition-colors"
           >
-            <div className="flex items-baseline relative text-2xl md:text-3xl font-bold font-mono">
-              <span className="text-primary transition-transform duration-500 ease-out group-hover:-translate-x-2 opacity-80 group-hover:opacity-100">
-                [
-              </span>
-              <span className="tracking-tighter text-textMain mx-1 relative z-10 font-sans">
-                rll
-              </span>
-              <span className="text-primary animate-pulse relative z-10 font-sans">
-                .
-              </span>
-              <span className="text-primary transition-transform duration-500 ease-out group-hover:translate-x-2 opacity-80 group-hover:opacity-100 ml-1">
-                ]
-              </span>
-            </div>
+            rahma.lindungi
           </Link>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden md:flex items-center gap-6 pt-2"
+            className="hidden md:flex items-center gap-7"
           >
-            {navRoutes.map((route, index) => (
-              <CyberNavItem
-                key={route.key}
-                itemKey={route.key}
-                href={route.href}
-                index={index}
-                isActive={activeItem === route.key}
-                onClick={() => setActiveItem(route.key)}
-              />
-            ))}
+            {navRoutes.map((route) => {
+              const isActive = activeItem === route.key;
+              return (
+                <Link
+                  key={route.key}
+                  href={route.href}
+                  onClick={() => setActiveItem(route.key)}
+                  className={`text-xs font-mono uppercase tracking-wider transition-colors py-2 ${
+                    isActive
+                      ? "text-primary font-semibold"
+                      : "text-textMuted hover:text-textMain"
+                  }`}
+                >
+                  <span className="mr-1 text-textMuted/70">{route.num}.</span>
+                  {t(`nav.${route.key}`)}
+                </Link>
+              );
+            })}
           </nav>
 
-          <button
-            type="button"
-            aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isMobileMenuOpen}
-            className="md:hidden text-primary pt-2 z-50 relative w-11 h-11 -mr-2 flex flex-col justify-center items-center focus:outline-none focus:ring-2 focus:ring-primary/50 rounded-lg"
-            onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-          >
-            <span
-              className={`bg-primary block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${isMobileMenuOpen ? "rotate-45 translate-y-1" : "-translate-y-1.5"}`}
-            />
-            <span
-              className={`bg-primary block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm my-0.5 ${isMobileMenuOpen ? "opacity-0" : "opacity-100"}`}
-            />
-            <span
-              className={`bg-primary block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${isMobileMenuOpen ? "-rotate-45 -translate-y-1.5" : "translate-y-1.5"}`}
-            />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleLang}
+              aria-label="Switch language between English and Indonesian"
+              className="min-h-[40px] min-w-[54px] px-3 py-1.5 rounded-md border border-[#D4D4D8] bg-main hover:bg-surface text-xs font-mono font-semibold text-textMain uppercase tracking-wider transition-colors"
+            >
+              {lang === "en" ? "EN" : "ID"}
+            </button>
+
+            <button
+              type="button"
+              aria-label={
+                isMobileMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")
+              }
+              aria-expanded={isMobileMenuOpen}
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              className="md:hidden min-h-[44px] min-w-[44px] px-3 rounded-md border border-[#D4D4D8] bg-main text-xs font-mono font-semibold text-textMain uppercase tracking-wider hover:bg-surface transition-colors"
+            >
+              {isMobileMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
+            </button>
+          </div>
         </div>
       </header>
 
-      <div
-        aria-hidden={!isMobileMenuOpen}
-        className={`fixed inset-0 bg-main/95 backdrop-blur-xl z-40 md:hidden flex flex-col items-center justify-center transition-all duration-500 ease-in-out ${isMobileMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full pointer-events-none"}`}
-      >
-        <nav aria-label="Mobile navigation" className="flex flex-col items-center gap-8">
-          {navRoutes.map((route, index) => (
-            <Link
-              key={route.key}
-              href={route.href}
-              onClick={() => {
-                setActiveItem(route.key);
-                setIsMobileMenuOpen(false);
-              }}
-              className="group flex flex-col items-center"
-            >
-              <span className="text-primary font-mono text-sm mb-1">
-                0{index + 1}.
-              </span>
-              <span
-                className={`text-3xl font-bold uppercase tracking-widest ${activeItem === route.key ? "text-primary" : "text-textMain"}`}
-              >
-                {t(`nav.${route.key}`)}
-              </span>
-            </Link>
-          ))}
-        </nav>
-      </div>
+      {isMobileMenuOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation menu"
+          className="fixed inset-0 top-16 z-40 bg-main md:hidden flex flex-col justify-between p-6 border-t border-surface-light overflow-y-auto"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="flex flex-col divide-y divide-surface-light border-y border-surface-light"
+          >
+            {navRoutes.map((route) => {
+              const isActive = activeItem === route.key;
+              return (
+                <Link
+                  key={route.key}
+                  href={route.href}
+                  onClick={() => {
+                    setActiveItem(route.key);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-between py-4 min-h-[52px]"
+                >
+                  <span
+                    className={`text-lg font-semibold ${isActive ? "text-primary" : "text-textMain"}`}
+                  >
+                    {t(`nav.${route.key}`)}
+                  </span>
+                  <span className="font-mono text-xs text-textMuted">
+                    {route.num}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="pt-6 text-xs font-mono text-textMuted space-y-1">
+            <p>rahmalindungilaowo380@gmail.com</p>
+            <p>Bekasi, Indonesia</p>
+          </div>
+        </div>
+      )}
     </>
   );
 };
