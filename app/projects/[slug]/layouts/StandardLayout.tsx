@@ -11,16 +11,16 @@ export default function StandardLayout({ p }: { p: Project }) {
   const { t } = useLanguage();
 
   return (
-    <div className="bg-main min-h-screen text-textMuted p-6 md:p-24 selection:bg-primary/30 transition-colors duration-500">
-      <BackButton fallbackHref="/projects" className="text-primary" />
+    <div className="bg-main min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
+      <div className="max-w-4xl mx-auto">
+        <BackButton fallbackHref="/#projects" />
 
-      <div className="max-w-4xl mx-auto animate-fade-in">
-        <h1 className="text-4xl md:text-7xl font-bold text-textMain mb-8 leading-tight">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-textMain mb-8 leading-tight">
           {p.title}
         </h1>
 
         {p.image && (
-          <div className="mb-12 rounded-xl overflow-hidden border border-surface-light bg-surface">
+          <div className="mb-10 overflow-hidden border border-surface-light bg-surface">
             <Image
               src={p.image}
               alt={p.title}
@@ -33,10 +33,10 @@ export default function StandardLayout({ p }: { p: Project }) {
         )}
 
         <section>
-          <h2 className="text-primary font-mono text-xs mb-4 uppercase tracking-widest">
+          <h2 className="text-textMain font-mono text-xs mb-4 uppercase tracking-wider font-semibold">
             {t("caseStudy.overview")}
           </h2>
-          <p className="text-xl text-textMain/90 leading-relaxed">
+          <p className="text-base md:text-lg text-textMuted leading-relaxed">
             {p.longDescription ?? p.shortDescription}
           </p>
         </section>

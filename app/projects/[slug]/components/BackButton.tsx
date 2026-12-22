@@ -13,7 +13,7 @@ interface BackButtonProps {
 
 export function BackButton({
   labelSuffix,
-  fallbackHref = "/projects",
+  fallbackHref = "/#projects",
   className = "text-primary",
 }: BackButtonProps) {
   const router = useRouter();
@@ -31,9 +31,9 @@ export function BackButton({
     <button
       type="button"
       onClick={handleBack}
-      className={`mb-10 inline-flex items-center gap-1.5 hover:underline font-mono text-sm bg-transparent border-none cursor-pointer p-0 transition-transform hover:-translate-x-1 focus:outline-none focus:ring-2 focus:ring-primary/40 rounded ${className}`}
+      className={`mb-10 inline-flex items-center gap-1.5 hover:underline underline-offset-4 font-mono text-xs uppercase tracking-wider bg-transparent border-none p-0 min-h-[40px] ${className}`}
     >
-      <span>←</span>
+      <span aria-hidden="true">←</span>
       <span>{t("caseStudy.back")}</span>
       {labelSuffix ? <span>({labelSuffix})</span> : null}
     </button>
