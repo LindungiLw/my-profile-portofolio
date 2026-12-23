@@ -110,10 +110,10 @@ export const Experience = () => {
   return (
     <section
       id="experience"
-      className="w-full scroll-mt-16 border-b border-surface-light bg-main"
+      className="w-full scroll-mt-16 border-b border-surface-light"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
-        <div className="border-b border-surface-light pb-4 mb-2">
+        <div className="border-b border-surface-light pb-4 mb-10 md:mb-12">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-[-0.02em] text-textMain uppercase">
             <span className="font-mono text-primary mr-2">
               {t("experience.sectionNum")}
@@ -122,11 +122,11 @@ export const Experience = () => {
           </h2>
         </div>
 
-        <div className="divide-y divide-surface-light">
+        <div className="space-y-4 md:space-y-5">
           {experiences.map((exp) => (
             <article
               key={exp.id}
-              className="py-8 md:py-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
+              className="p-6 md:p-8 rounded-2xl glass-card grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-8 items-start"
             >
               <div className="md:col-span-2 font-mono text-xs text-textMuted tabular-nums pt-1">
                 {exp.date}
@@ -146,7 +146,7 @@ export const Experience = () => {
                   {exp.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-0.5 text-[11px] font-mono text-textMuted border border-[#D4D4D8] rounded-full bg-main"
+                      className="px-2.5 py-0.5 text-[11px] font-mono rounded-lg glass-tag"
                     >
                       {tag}
                     </span>
@@ -162,11 +162,11 @@ export const Experience = () => {
                 </ul>
 
                 {exp.relatedLinks && exp.relatedLinks.length > 0 && (
-                  <div className="border border-surface-light bg-surface/40 divide-y divide-surface-light">
+                  <div className="rounded-xl glass-inset divide-y divide-surface-light overflow-hidden">
                     {exp.relatedLinks.map((item) => {
                       const isExternal = item.href.startsWith("http");
                       const itemClassName =
-                        "flex items-center justify-between gap-4 px-4 py-3 hover:bg-surface transition-colors group";
+                        "flex items-center justify-between gap-4 px-4 py-3 hover:bg-white/[0.06] transition-colors group";
                       const content = (
                         <>
                           <div>
