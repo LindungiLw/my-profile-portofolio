@@ -41,7 +41,7 @@ export const Projects = () => {
   return (
     <section
       id="projects"
-      className="w-full scroll-mt-16 border-b border-surface-light bg-main"
+      className="w-full scroll-mt-16 border-b border-surface-light"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
         <div className="border-b border-surface-light pb-4 mb-6">
@@ -71,10 +71,8 @@ export const Projects = () => {
                   type="button"
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(f.value)}
-                  className={`min-h-[44px] px-4 py-2 text-xs font-mono uppercase tracking-wider border rounded-md transition-colors ${
-                    isSelected
-                      ? "bg-primary text-white border-primary"
-                      : "bg-main text-textMain border-[#D4D4D8] hover:bg-surface"
+                  className={`min-h-[44px] px-4 py-2 text-xs font-mono uppercase tracking-wider rounded-xl ${
+                    isSelected ? "glass-button-primary" : "glass-button"
                   }`}
                 >
                   {f.label} ({f.count})
@@ -85,13 +83,13 @@ export const Projects = () => {
         </div>
 
         {filteredItems.length === 0 ? (
-          <div className="border border-surface-light bg-surface/40 p-10 text-center">
+          <div className="rounded-2xl glass-panel p-10 text-center">
             <p className="font-mono text-sm text-textMuted">
               {t("projects.emptyCategory")}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-surface-light border border-surface-light">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredItems.map((project) => {
               const isFeatured =
                 activeFilter === "ALL" && Boolean(project.featured);
@@ -104,7 +102,7 @@ export const Projects = () => {
               return (
                 <article
                   key={project.slug}
-                  className={`bg-main p-6 flex flex-col justify-between gap-5 hover:bg-surface/40 transition-colors group ${
+                  className={`rounded-2xl glass-card p-6 flex flex-col justify-between gap-5 group ${
                     isFeatured ? "lg:col-span-2" : ""
                   }`}
                 >
@@ -121,7 +119,7 @@ export const Projects = () => {
                     </div>
 
                     {project.image && (
-                      <div className="relative w-full aspect-[16/9] overflow-hidden border border-surface-light bg-surface">
+                      <div className="relative w-full aspect-[16/9] rounded-xl overflow-hidden glass-inset">
                         <Image
                           src={project.image}
                           alt={project.title}
@@ -153,7 +151,7 @@ export const Projects = () => {
                         {project.techStack.map((tech) => (
                           <span
                             key={tech}
-                            className="px-2 py-0.5 text-[11px] font-mono text-textMuted border border-[#D4D4D8] bg-main"
+                            className="px-2.5 py-0.5 text-[11px] font-mono rounded-lg glass-tag"
                           >
                             {tech}
                           </span>
@@ -197,7 +195,7 @@ export const Projects = () => {
 
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="text-textMain hover:text-primary font-semibold inline-flex items-center gap-1 py-1"
+                        className="glass-button rounded-xl px-3.5 py-1.5 text-textMain hover:text-primary font-semibold inline-flex items-center gap-1"
                       >
                         {t("projects.viewCaseStudy")}
                         <span aria-hidden="true">↗</span>
@@ -210,10 +208,10 @@ export const Projects = () => {
           </div>
         )}
 
-        <div className="mt-6 flex justify-end">
+        <div className="mt-8 flex justify-end">
           <Link
             href="/projects"
-            className="font-mono text-xs uppercase tracking-wider text-textMuted hover:text-primary underline underline-offset-4 py-2"
+            className="glass-button rounded-xl px-4 py-2 font-mono text-xs uppercase tracking-wider text-textMain hover:text-primary"
           >
             {t("projects.analyticsLink")} ↗
           </Link>

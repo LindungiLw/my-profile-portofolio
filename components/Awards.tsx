@@ -9,12 +9,12 @@ import type { Project } from "@/data/projects";
 
 function CredentialGrid({ items }: { items: Project[] }) {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-surface-light border border-surface-light">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
       {items.map((item) => (
         <Link
           key={item.slug}
           href={`/projects/${item.slug}`}
-          className={`bg-main p-6 flex flex-col justify-between gap-6 hover:bg-surface/60 transition-colors group ${
+          className={`rounded-2xl glass-card p-6 flex flex-col justify-between gap-6 group ${
             item.featured ? "sm:col-span-2" : ""
           }`}
         >
@@ -59,7 +59,7 @@ export const Awards = () => {
   return (
     <section
       id="awards"
-      className="w-full scroll-mt-16 border-b border-surface-light bg-main"
+      className="w-full scroll-mt-16 border-b border-surface-light"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
         <div className="border-b border-surface-light pb-4 mb-10 md:mb-12">
