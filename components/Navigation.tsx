@@ -56,7 +56,7 @@ export const Navigation = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-main/95 backdrop-blur-sm border-b border-surface-light">
+      <header className="sticky top-0 z-50 w-full glass-nav border-b">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 md:px-10 h-16">
           <Link
             href="/"
@@ -82,7 +82,7 @@ export const Navigation = () => {
                       : "text-textMuted hover:text-textMain"
                   }`}
                 >
-                  <span className="mr-1 text-textMuted/70">{route.num}.</span>
+                  <span className="mr-1 text-textMuted/75">{route.num}.</span>
                   {t(`nav.${route.key}`)}
                 </Link>
               );
@@ -94,7 +94,7 @@ export const Navigation = () => {
               type="button"
               onClick={toggleLang}
               aria-label="Switch language between English and Indonesian"
-              className="min-h-[40px] min-w-[54px] px-3 py-1.5 rounded-md border border-[#D4D4D8] bg-main hover:bg-surface text-xs font-mono font-semibold text-textMain uppercase tracking-wider transition-colors"
+              className="min-h-[40px] min-w-[54px] px-3 py-1.5 rounded-xl glass-button text-xs font-mono font-semibold uppercase tracking-wider"
             >
               {lang === "en" ? "EN" : "ID"}
             </button>
@@ -106,7 +106,7 @@ export const Navigation = () => {
               }
               aria-expanded={isMobileMenuOpen}
               onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-              className="md:hidden min-h-[44px] min-w-[44px] px-3 rounded-md border border-[#D4D4D8] bg-main text-xs font-mono font-semibold text-textMain uppercase tracking-wider hover:bg-surface transition-colors"
+              className="md:hidden min-h-[44px] min-w-[44px] px-3 rounded-xl glass-button text-xs font-mono font-semibold uppercase tracking-wider"
             >
               {isMobileMenuOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             </button>
@@ -119,11 +119,11 @@ export const Navigation = () => {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation menu"
-          className="fixed inset-0 top-16 z-40 bg-main md:hidden flex flex-col justify-between p-6 border-t border-surface-light overflow-y-auto"
+          className="fixed inset-0 top-16 z-40 glass-nav md:hidden flex flex-col justify-between p-6 border-t overflow-y-auto"
         >
           <nav
             aria-label="Mobile navigation"
-            className="flex flex-col divide-y divide-surface-light border-y border-surface-light"
+            className="glass-panel rounded-2xl px-5 flex flex-col divide-y divide-surface-light"
           >
             {navRoutes.map((route) => {
               const isActive = activeItem === route.key;
