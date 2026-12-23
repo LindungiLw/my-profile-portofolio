@@ -46,7 +46,7 @@ export const About = () => {
   return (
     <section
       id="about"
-      className="w-full scroll-mt-16 border-b border-surface-light bg-main"
+      className="w-full scroll-mt-16 border-b border-surface-light"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
         <div className="border-b border-surface-light pb-4 mb-10 md:mb-12">
@@ -58,15 +58,15 @@ export const About = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Bio & Education */}
-          <div className="lg:col-span-5 space-y-8">
-            <div className="space-y-4 text-base text-textMuted leading-relaxed">
+          <div className="lg:col-span-5 space-y-6">
+            <div className="glass-panel rounded-2xl p-6 md:p-7 space-y-4 text-base text-textMuted leading-relaxed">
               <p>{t("about.bio1")}</p>
               <p>{t("about.bio2")}</p>
             </div>
 
-            <div className="border border-surface-light bg-surface/40 p-6 space-y-3">
+            <div className="glass-panel rounded-2xl p-6 md:p-7 space-y-3">
               <h3 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold">
                 {t("about.educationHeading")}
               </h3>
@@ -91,15 +91,15 @@ export const About = () => {
           </div>
 
           {/* Skills Matrix */}
-          <div className="lg:col-span-7">
-            <h3 className="font-mono text-xs uppercase tracking-wider text-textMuted mb-4">
+          <div className="lg:col-span-7 glass-panel rounded-2xl p-6 md:p-8">
+            <h3 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-4">
               {t("about.skillsHeading")}
             </h3>
             <dl className="border-t border-surface-light divide-y divide-surface-light">
               {skillRows.map((row) => (
                 <div
                   key={row.label}
-                  className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
+                  className="py-4 last:pb-0 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-baseline"
                 >
                   <dt className="sm:col-span-4 font-mono text-xs font-semibold text-textMain uppercase tracking-wide">
                     {row.label}
