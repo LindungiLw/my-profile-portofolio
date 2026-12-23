@@ -151,6 +151,8 @@ export const dictionary = {
       rights: "Rahma Lindungi Laowo",
       location: "Bekasi, Indonesia",
       analytics: "Workspace Analytics",
+      glintActive: "Glass Glint: On",
+      glintPaused: "Glass Glint: Off",
       backToTop: "Back to top",
     },
     overview: {
@@ -354,6 +356,8 @@ export const dictionary = {
       rights: "Rahma Lindungi Laowo",
       location: "Bekasi, Indonesia",
       analytics: "Analitik Workspace",
+      glintActive: "Kilau Kaca: Aktif",
+      glintPaused: "Kilau Kaca: Mati",
       backToTop: "Kembali ke atas",
     },
     overview: {
