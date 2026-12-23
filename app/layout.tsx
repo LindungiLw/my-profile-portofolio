@@ -60,7 +60,7 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-main text-textMuted font-sans">
+      <body className="min-h-full flex flex-col text-textMuted font-sans">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>

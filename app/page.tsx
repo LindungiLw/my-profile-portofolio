@@ -10,7 +10,7 @@ import { Footer } from "../components/Footer";
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen bg-main text-textMuted font-sans">
+    <div id="top" className="min-h-screen text-textMuted font-sans">
       <Navigation />
 
       <main>
