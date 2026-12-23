@@ -1,6 +1,6 @@
 # Portfolio - Rahma Lindungi Laowo
 
-Aplikasi web portfolio pribadi yang dibangun menggunakan **Next.js 16 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**. Situs ini mengusung tata letak editorial terang satu halaman (*single-page*) untuk memudahkan rekruter meninjau profil, keahlian, pengalaman kerja, proyek pilihan, penghargaan, serta ulasan pengunjung dalam dua bahasa (EN/ID), dilengkapi dashboard analitik GitHub dan halaman studi kasus statis.
+Aplikasi web portfolio pribadi yang dibangun menggunakan **Next.js 16 (App Router)**, **React 19**, **TypeScript**, dan **Tailwind CSS v4**. Situs ini mengusung tata letak satu halaman (*single-page*) bergaya *frosted glass* di atas latar cokelat abu matte untuk memudahkan rekruter meninjau profil, keahlian, pengalaman kerja, proyek pilihan, penghargaan, serta ulasan pengunjung dalam dua bahasa (EN/ID), dilengkapi kontrol jeda kilau kaca, dashboard analitik GitHub, dan halaman studi kasus statis.
 
 Repository: [github.com/LindungiLw/my-profile-portofolio](https://github.com/LindungiLw/my-profile-portofolio)
 Live Site: [lindungi-profile-portofolio.vercel.app](https://lindungi-profile-portofolio.vercel.app/)
@@ -47,7 +47,7 @@ Live Site: [lindungi-profile-portofolio.vercel.app](https://lindungi-profile-por
 app/
 ├── page.tsx                                  # Komposisi halaman utama single-page
 ├── layout.tsx                                # Root layout, next/font (Geist & Geist Mono), metadata SEO
-├── globals.css                               # Token warna editorial terang @theme, fokus aksesibilitas, reduce-motion
+├── globals.css                               # Latar cokelat abu matte, kelas frosted glass & kilau cahaya, aksesibilitas, reduce-motion
 ├── api/github/route.ts                       # Route handler GitHub GraphQL + REST public fallback
 └── projects/
     ├── (dashboard)/
