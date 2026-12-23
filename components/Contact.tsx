@@ -35,7 +35,7 @@ const StarIcon = ({ filled }: { filled: boolean }) => (
   <svg
     viewBox="0 0 24 24"
     fill={filled ? "var(--accent-primary)" : "none"}
-    stroke={filled ? "var(--accent-primary)" : "var(--border-strong)"}
+    stroke={filled ? "var(--accent-primary)" : "var(--text-muted)"}
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
@@ -196,7 +196,7 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      className="w-full scroll-mt-16 border-b border-surface-light bg-main"
+      className="w-full scroll-mt-16 border-b border-surface-light"
     >
       <div className="mx-auto max-w-6xl px-5 md:px-10 py-16 md:py-24">
         <div className="border-b border-surface-light pb-4 mb-10 md:mb-12">
@@ -208,15 +208,15 @@ export const Contact = () => {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Direct Channels */}
           <div className="lg:col-span-6 space-y-6">
             <p className="text-base text-textMuted leading-relaxed">
               {t("contact.description")}
             </p>
 
-            <div>
-              <h3 className="font-mono text-xs uppercase tracking-wider text-textMuted mb-3">
+            <div className="glass-panel rounded-2xl p-6 md:p-8">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-4">
                 {t("contact.channelsHeading")}
               </h3>
               <div className="border-t border-surface-light divide-y divide-surface-light">
@@ -226,7 +226,7 @@ export const Contact = () => {
                     href={ch.href}
                     target={ch.external ? "_blank" : undefined}
                     rel={ch.external ? "noopener noreferrer" : undefined}
-                    className="py-4 flex items-center justify-between gap-4 hover:bg-surface/50 px-2 -mx-2 transition-colors group"
+                    className="py-4 flex items-center justify-between gap-4 hover:bg-white/[0.06] rounded-xl px-3 -mx-3 transition-colors group"
                   >
                     <div className="min-w-0">
                       <p className="font-mono text-[11px] uppercase tracking-wider text-textMuted">
@@ -244,7 +244,7 @@ export const Contact = () => {
                     </span>
                   </a>
                 ))}
-                <div className="py-4 px-2 -mx-2">
+                <div className="pt-4 pb-1 px-3 -mx-3">
                   <p className="font-mono text-[11px] uppercase tracking-wider text-textMuted">
                     {t("contact.locationLabel")}
                   </p>
@@ -258,7 +258,7 @@ export const Contact = () => {
 
           {/* Visitor Reviews */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="border border-surface-light bg-main p-6 md:p-8">
+            <div className="glass-panel rounded-2xl p-6 md:p-8">
               {!supabase ? (
                 <p className="text-textMuted text-xs font-mono">
                   {t("contact.unavailable")}
@@ -274,7 +274,7 @@ export const Contact = () => {
                   <button
                     type="button"
                     onClick={handleGoogleLogin}
-                    className="min-h-[44px] px-5 py-2.5 border border-[#71717A] bg-main hover:bg-surface text-textMain text-xs font-mono font-semibold uppercase tracking-wider rounded-md transition-colors"
+                    className="min-h-[44px] px-5 py-2.5 glass-button text-xs font-mono font-semibold uppercase tracking-wider rounded-xl"
                   >
                     {t("contact.btnComment")}
                   </button>
@@ -292,7 +292,7 @@ export const Contact = () => {
                           className="w-10 h-10 rounded-full border border-surface-light object-cover"
                         />
                       ) : (
-                        <div className="w-10 h-10 rounded-full border border-surface-light bg-surface flex items-center justify-center text-primary font-mono text-sm font-bold">
+                        <div className="w-10 h-10 rounded-full glass-inset flex items-center justify-center text-primary font-mono text-sm font-bold">
                           {fullName.charAt(0).toUpperCase()}
                         </div>
                       )}
@@ -308,7 +308,7 @@ export const Contact = () => {
                     <button
                       type="button"
                       onClick={handleLogout}
-                      className="min-h-[40px] px-3 text-xs font-mono text-textMuted hover:text-textMain transition-colors"
+                      className="min-h-[40px] px-3 text-xs font-mono text-textMuted hover:text-textMain rounded-lg transition-colors"
                     >
                       {t("contact.logout")}
                     </button>
@@ -326,7 +326,7 @@ export const Contact = () => {
                           aria-label={`${t("contact.rateStarPrefix")} ${num} ${t("contact.rateStarSuffix")}`}
                           aria-pressed={num <= rating}
                           onClick={() => setRating(num)}
-                          className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded hover:bg-surface transition-colors"
+                          className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl hover:bg-white/10 transition-colors"
                         >
                           <StarIcon filled={num <= rating} />
                         </button>
@@ -349,17 +349,17 @@ export const Contact = () => {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      className="w-full bg-main border border-[#A1A1AA] rounded-md p-3 text-sm text-textMain placeholder:text-textMuted/70 focus:border-primary resize-none"
+                      className="w-full glass-input rounded-xl p-3 text-sm resize-none"
                     />
                   </div>
 
                   {feedback && (
                     <p
                       role="status"
-                      className={`text-xs font-mono px-3 py-2 border rounded ${
+                      className={`text-xs font-mono px-3 py-2 border rounded-xl ${
                         feedback.type === "success"
-                          ? "text-primary bg-surface border-primary/40"
-                          : "text-[#991B1B] bg-[#FEF2F2] border-[#FCA5A5]"
+                          ? "text-primary glass-inset border-primary/40"
+                          : "text-[#FECACA] bg-[#7F1D1D]/55 border-[#FCA5A5]/40"
                       }`}
                     >
                       {feedback.text}
@@ -369,7 +369,7 @@ export const Contact = () => {
                   <button
                     type="submit"
                     disabled={isSending}
-                    className="w-full min-h-[44px] bg-primary hover:bg-secondary text-white font-mono text-xs font-semibold uppercase tracking-wider rounded-md transition-colors disabled:opacity-50"
+                    className="w-full min-h-[44px] glass-button-primary font-mono text-xs font-semibold uppercase tracking-wider rounded-xl disabled:opacity-50"
                   >
                     {isSending
                       ? t("contact.btnSending")
@@ -379,8 +379,8 @@ export const Contact = () => {
               )}
             </div>
 
-            <div className="border border-surface-light bg-surface/30 p-6 space-y-4">
-              <h3 className="font-mono text-xs uppercase tracking-wider text-textMuted">
+            <div className="glass-panel rounded-2xl p-6 md:p-8 space-y-4">
+              <h3 className="font-mono text-xs uppercase tracking-wider text-primary font-semibold">
                 {t("contact.recentReviewsHeading")}
               </h3>
 
@@ -389,7 +389,7 @@ export const Contact = () => {
                   {t("contact.loadingReviews")}
                 </p>
               ) : commentsError ? (
-                <p className="text-xs font-mono text-[#991B1B]">
+                <p className="text-xs font-mono text-[#FECACA]">
                   {t("contact.errorReviews")}
                 </p>
               ) : comments.length > 0 ? (
