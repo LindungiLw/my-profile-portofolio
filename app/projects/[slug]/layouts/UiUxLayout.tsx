@@ -10,7 +10,7 @@ export default function UiUxLayout({ p }: { p: Project }) {
   const { t } = useLanguage();
 
   return (
-    <div className="bg-main min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
+    <div className="min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
       <div className="max-w-6xl mx-auto">
         <BackButton labelSuffix="UI/UX" fallbackHref="/#projects" />
 
@@ -22,8 +22,8 @@ export default function UiUxLayout({ p }: { p: Project }) {
           {p.title}
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-5 space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          <div className="lg:col-span-5 rounded-2xl glass-panel p-6 md:p-8 space-y-8">
             <section>
               <h2 className="text-textMain font-mono text-xs mb-3 uppercase tracking-wider font-semibold">
                 {t("caseStudy.overview")}
@@ -43,7 +43,7 @@ export default function UiUxLayout({ p }: { p: Project }) {
                     {p.techStack.map((tItem) => (
                       <li
                         key={tItem}
-                        className="text-textMuted border border-[#D4D4D8] bg-surface/50 px-3 py-1"
+                        className="rounded-lg glass-tag px-3 py-1"
                       >
                         {tItem}
                       </li>
@@ -58,7 +58,7 @@ export default function UiUxLayout({ p }: { p: Project }) {
                     href={p.figma}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-2 min-h-[44px] text-white bg-primary hover:bg-secondary px-5 py-2.5 rounded-md font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+                    className="inline-flex items-center gap-2 min-h-[44px] glass-button-primary px-5 py-2.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider"
                   >
                     {t("caseStudy.viewFigma")} ↗
                   </a>
@@ -78,10 +78,10 @@ export default function UiUxLayout({ p }: { p: Project }) {
                 </span>
               </div>
 
-              <div className="w-full bg-surface border border-surface-light p-2">
+              <div className="w-full rounded-2xl glass-panel p-2">
                 <iframe
                   style={{ border: "none" }}
-                  className="w-full h-[420px] md:h-[520px] bg-main"
+                  className="w-full h-[420px] md:h-[520px] rounded-xl bg-black/30"
                   src={p.figmaEmbed}
                   allowFullScreen
                   loading="lazy"

@@ -11,7 +11,7 @@ export default function MobileLayout({ p }: { p: Project }) {
   const { t } = useLanguage();
 
   return (
-    <div className="bg-main min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
+    <div className="min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
       <div className="max-w-4xl mx-auto">
         <BackButton labelSuffix="Mobile" fallbackHref="/#projects" />
 
@@ -31,7 +31,7 @@ export default function MobileLayout({ p }: { p: Project }) {
                 href={p.external}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] text-white bg-primary hover:bg-secondary px-5 py-2.5 rounded-md font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] glass-button-primary px-5 py-2.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider"
               >
                 {t("caseStudy.liveSite")} ↗
               </a>
@@ -41,7 +41,7 @@ export default function MobileLayout({ p }: { p: Project }) {
                 href={p.github}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 min-h-[44px] text-textMain bg-main hover:bg-surface border border-[#A1A1AA] px-5 py-2.5 rounded-md font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] glass-button px-5 py-2.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider"
               >
                 {t("caseStudy.sourceCode")} ↗
               </a>
@@ -50,19 +50,19 @@ export default function MobileLayout({ p }: { p: Project }) {
         )}
 
         {p.image && (
-          <div className="mb-10 overflow-hidden border border-surface-light bg-surface">
+          <div className="mb-10 rounded-2xl glass-panel p-2 overflow-hidden">
             <Image
               src={p.image}
               alt={p.title}
               width={1200}
               height={750}
               sizes="(max-width: 1024px) 100vw, 896px"
-              className="w-full h-auto object-cover"
+              className="w-full h-auto object-cover rounded-xl"
             />
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-surface-light pt-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 rounded-2xl glass-panel p-6 md:p-8">
           <div className="space-y-4 md:col-span-2">
             <h2 className="text-textMain font-mono text-xs uppercase tracking-wider font-semibold">
               {t("caseStudy.overview")}

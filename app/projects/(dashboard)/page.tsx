@@ -93,22 +93,22 @@ export default function OverviewPage() {
     {
       name: "Web",
       value: projects.filter((p) => p.category === "Web").length,
-      color: "#0F766E",
+      color: "#F0C896",
     },
     {
       name: "Mobile",
       value: projects.filter((p) => p.category === "Mobile").length,
-      color: "#1D4ED8",
+      color: "#5EEAD4",
     },
     {
       name: "UI/UX",
       value: projects.filter((p) => p.category === "UI/UX").length,
-      color: "#7C3AED",
+      color: "#93C5FD",
     },
     {
       name: t("dashboard.licenses"),
       value: projects.filter((p) => p.category === "Licenses").length,
-      color: "#B45309",
+      color: "#FCA5A5",
     },
   ].filter((item) => item.value > 0);
 
@@ -132,7 +132,7 @@ export default function OverviewPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-main border border-surface-light p-6 md:p-8 flex flex-col justify-between">
+        <div className="lg:col-span-2 rounded-2xl glass-panel p-6 md:p-8 flex flex-col justify-between">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-6">
             <div>
               <h2 className="text-textMain text-lg font-bold">
@@ -143,7 +143,7 @@ export default function OverviewPage() {
               </p>
             </div>
 
-            <div className="flex gap-5 md:gap-6 bg-surface/60 px-4 py-3 border border-surface-light">
+            <div className="flex gap-5 md:gap-6 rounded-xl glass-inset px-4 py-3">
               <div className="text-center">
                 <span className="text-primary font-mono text-xl font-bold tabular-nums">
                   {isLoadingGithub
@@ -176,11 +176,11 @@ export default function OverviewPage() {
           </div>
 
           {githubError ? (
-            <div className="h-[224px] w-full flex items-center justify-center border border-dashed border-surface-light text-xs font-mono text-textMuted px-4 text-center">
+            <div className="h-[224px] w-full flex items-center justify-center rounded-xl glass-inset text-xs font-mono text-textMuted px-4 text-center">
               {t("overview.githubError")}
             </div>
           ) : githubStats.limited || commitData.length === 0 ? (
-            <div className="h-[224px] w-full flex items-center justify-center border border-dashed border-surface-light bg-surface/30 text-xs font-mono text-textMuted px-6 text-center">
+            <div className="h-[224px] w-full flex items-center justify-center rounded-xl glass-inset text-xs font-mono text-textMuted px-6 text-center">
               {isLoadingGithub
                 ? "..."
                 : t("overview.githubFallbackNotice")}
@@ -191,43 +191,43 @@ export default function OverviewPage() {
                 <AreaChart data={commitData}>
                   <CartesianGrid
                     strokeDasharray="3 3"
-                    stroke="#E4E4E7"
+                    stroke="rgba(255, 245, 235, 0.12)"
                     vertical={false}
                   />
                   <XAxis
                     dataKey="name"
-                    stroke="#52525B"
+                    stroke="#D8CFC6"
                     fontSize={10}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: "#FFFFFF",
-                      border: "1px solid #E4E4E7",
-                      borderRadius: "4px",
-                      color: "#111111",
+                      backgroundColor: "rgba(33, 28, 25, 0.94)",
+                      border: "1px solid rgba(255, 245, 235, 0.18)",
+                      borderRadius: "12px",
+                      color: "#F5F1EC",
                     }}
-                    itemStyle={{ color: "#0F766E" }}
+                    itemStyle={{ color: "#F0C896" }}
                   />
                   <Area
                     type="monotone"
                     dataKey="val"
-                    stroke="#0F766E"
-                    fill="url(#colorValLight)"
+                    stroke="#F0C896"
+                    fill="url(#colorValWarm)"
                     fillOpacity={1}
                     strokeWidth={2}
                   />
                   <defs>
                     <linearGradient
-                      id="colorValLight"
+                      id="colorValWarm"
                       x1="0"
                       y1="0"
                       x2="0"
                       y2="1"
                     >
-                      <stop offset="5%" stopColor="#0F766E" stopOpacity={0.2} />
-                      <stop offset="95%" stopColor="#0F766E" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#F0C896" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#F0C896" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                 </AreaChart>
@@ -245,7 +245,7 @@ export default function OverviewPage() {
           </a>
         </div>
 
-        <div className="bg-main border border-surface-light p-8 flex flex-col items-center">
+        <div className="rounded-2xl glass-panel p-8 flex flex-col items-center">
           <h2 className="text-textMain font-bold w-full mb-1">
             {t("overview.workspaceMix")}
           </h2>
@@ -260,7 +260,7 @@ export default function OverviewPage() {
                 innerRadius={60}
                 outerRadius={80}
                 dataKey="value"
-                stroke="#FFFFFF"
+                stroke="rgba(37, 32, 29, 0.85)"
                 strokeWidth={2}
                 paddingAngle={3}
               >
@@ -270,12 +270,12 @@ export default function OverviewPage() {
               </Pie>
               <Tooltip
                 contentStyle={{
-                  backgroundColor: "#FFFFFF",
-                  border: "1px solid #E4E4E7",
-                  borderRadius: "4px",
-                  color: "#111111",
+                  backgroundColor: "rgba(33, 28, 25, 0.94)",
+                  border: "1px solid rgba(255, 245, 235, 0.18)",
+                  borderRadius: "12px",
+                  color: "#F5F1EC",
                 }}
-                itemStyle={{ color: "#111111" }}
+                itemStyle={{ color: "#F5F1EC" }}
               />
             </PieChart>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">

@@ -12,7 +12,7 @@ export default function LicensesLayout({ p }: { p: Project }) {
   const isPDF = p.image?.toLowerCase().endsWith(".pdf") ?? false;
 
   return (
-    <div className="bg-main min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16 flex flex-col">
+    <div className="min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16 flex flex-col">
       <div className="max-w-4xl mx-auto w-full">
         <BackButton
           labelSuffix={t("caseStudy.certifications")}
@@ -33,11 +33,11 @@ export default function LicensesLayout({ p }: { p: Project }) {
         </p>
 
         {p.image ? (
-          <div className="w-full border border-surface-light bg-surface overflow-hidden">
+          <div className="w-full rounded-2xl glass-panel p-2 overflow-hidden">
             {isPDF ? (
               <iframe
                 src={`${p.image}#toolbar=0&navpanes=0&scrollbar=0`}
-                className="w-full h-[500px] md:h-[700px] border-none"
+                className="w-full h-[500px] md:h-[700px] border-none rounded-xl"
                 title={p.title}
               />
             ) : (
@@ -47,12 +47,12 @@ export default function LicensesLayout({ p }: { p: Project }) {
                 width={1200}
                 height={850}
                 sizes="(max-width: 1024px) 100vw, 896px"
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain rounded-xl"
               />
             )}
           </div>
         ) : (
-          <div className="w-full border border-surface-light bg-surface/40 p-6 md:p-8 space-y-6">
+          <div className="w-full rounded-2xl glass-panel p-6 md:p-8 space-y-6">
             {p.badge && (
               <p className="font-mono text-xs uppercase tracking-wider text-primary font-semibold">
                 {p.badge}
@@ -85,7 +85,7 @@ export default function LicensesLayout({ p }: { p: Project }) {
               href={p.external}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 min-h-[44px] text-white bg-primary hover:bg-secondary px-6 py-2.5 rounded-md font-mono text-xs font-semibold uppercase tracking-wider transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] glass-button-primary px-6 py-2.5 rounded-xl font-mono text-xs font-semibold uppercase tracking-wider"
             >
               {t("caseStudy.openFullDoc")} ↗
             </a>

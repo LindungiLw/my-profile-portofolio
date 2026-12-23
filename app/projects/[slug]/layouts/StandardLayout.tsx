@@ -11,7 +11,7 @@ export default function StandardLayout({ p }: { p: Project }) {
   const { t } = useLanguage();
 
   return (
-    <div className="bg-main min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
+    <div className="min-h-screen text-textMuted px-5 py-10 md:px-12 lg:px-20 lg:py-16">
       <div className="max-w-4xl mx-auto">
         <BackButton fallbackHref="/#projects" />
 
@@ -20,19 +20,19 @@ export default function StandardLayout({ p }: { p: Project }) {
         </h1>
 
         {p.image && (
-          <div className="mb-10 overflow-hidden border border-surface-light bg-surface">
+          <div className="mb-10 rounded-2xl glass-panel p-2 overflow-hidden">
             <Image
               src={p.image}
               alt={p.title}
               width={1200}
               height={750}
               sizes="(max-width: 1024px) 100vw, 896px"
-              className="w-full h-auto object-cover"
+              className="w-full h-auto object-cover rounded-xl"
             />
           </div>
         )}
 
-        <section>
+        <section className="rounded-2xl glass-panel p-6 md:p-8">
           <h2 className="text-textMain font-mono text-xs mb-4 uppercase tracking-wider font-semibold">
             {t("caseStudy.overview")}
           </h2>

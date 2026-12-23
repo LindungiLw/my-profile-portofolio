@@ -21,8 +21,8 @@ export default function DashboardLayout({
   ];
 
   return (
-    <div className="flex flex-col md:flex-row min-h-screen bg-main text-textMain font-sans">
-      <aside className="w-64 border-r border-surface-light bg-surface/40 hidden md:flex flex-col p-6">
+    <div className="flex flex-col md:flex-row min-h-screen text-textMain font-sans">
+      <aside className="w-64 border-r glass-nav hidden md:flex flex-col p-6">
         <div className="flex items-center justify-between mb-10 mt-1">
           <Link
             href="/#projects"
@@ -34,7 +34,7 @@ export default function DashboardLayout({
             type="button"
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="px-2.5 py-1 rounded border border-[#D4D4D8] bg-main text-[11px] font-mono font-semibold text-textMain uppercase"
+            className="min-h-[36px] px-2.5 py-1 rounded-xl glass-button text-[11px] font-mono font-semibold uppercase"
           >
             {lang}
           </button>
@@ -43,7 +43,7 @@ export default function DashboardLayout({
         <h2 className="font-mono text-xs uppercase tracking-wider text-textMuted mb-4">
           {t("dashboard.workspace")}
         </h2>
-        <nav aria-label="Workspace navigation" className="flex flex-col gap-1">
+        <nav aria-label="Workspace navigation" className="flex flex-col gap-1.5">
           {menuItems.map((item) => {
             const isActive =
               item.path === "/projects"
@@ -54,10 +54,10 @@ export default function DashboardLayout({
               <Link
                 key={item.path}
                 href={item.path}
-                className={`px-3.5 py-2.5 rounded-md font-mono text-xs uppercase tracking-wider transition-colors min-h-[40px] flex items-center ${
+                className={`px-3.5 py-2.5 rounded-xl font-mono text-xs uppercase tracking-wider transition-colors min-h-[40px] flex items-center ${
                   isActive
-                    ? "bg-primary text-white font-semibold"
-                    : "text-textMuted hover:bg-surface hover:text-textMain"
+                    ? "glass-button-primary font-semibold"
+                    : "text-textMuted hover:bg-white/[0.08] hover:text-textMain"
                 }`}
               >
                 {item.name}
@@ -67,7 +67,7 @@ export default function DashboardLayout({
         </nav>
       </aside>
 
-      <div className="md:hidden flex flex-col bg-main border-b border-surface-light pt-4">
+      <div className="md:hidden flex flex-col glass-nav border-b pt-4">
         <div className="flex items-center justify-between px-5 mb-3">
           <Link
             href="/#projects"
@@ -79,7 +79,7 @@ export default function DashboardLayout({
             type="button"
             onClick={toggleLang}
             aria-label="Toggle language"
-            className="min-h-[36px] px-2.5 py-1 rounded border border-[#D4D4D8] bg-main text-xs font-mono font-semibold text-textMain uppercase"
+            className="min-h-[36px] px-2.5 py-1 rounded-xl glass-button text-xs font-mono font-semibold uppercase"
           >
             {lang}
           </button>
@@ -99,10 +99,10 @@ export default function DashboardLayout({
               <Link
                 key={item.path}
                 href={item.path}
-                className={`px-3 py-2 rounded-md font-mono text-xs whitespace-nowrap transition-colors min-h-[40px] flex items-center ${
+                className={`px-3 py-2 rounded-xl font-mono text-xs whitespace-nowrap min-h-[40px] flex items-center ${
                   isActive
-                    ? "bg-primary text-white font-semibold"
-                    : "text-textMuted bg-surface border border-surface-light"
+                    ? "glass-button-primary font-semibold"
+                    : "glass-button text-textMuted"
                 }`}
               >
                 {item.name}

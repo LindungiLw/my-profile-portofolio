@@ -34,7 +34,7 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
       </div>
 
       {items.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-surface-light border border-surface-light">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {items.map((p) => {
             const isPDF = p.image?.toLowerCase().endsWith(".pdf") ?? false;
 
@@ -42,9 +42,9 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
               return (
                 <article
                   key={p.slug}
-                  className="group relative flex flex-col bg-main hover:bg-surface/60 transition-colors"
+                  className="group relative flex flex-col rounded-2xl glass-card overflow-hidden"
                 >
-                  <div className="relative h-52 w-full overflow-hidden bg-surface flex items-center justify-center p-2 border-b border-surface-light">
+                  <div className="relative h-52 w-full overflow-hidden glass-inset flex items-center justify-center p-2 border-b border-surface-light">
                     {p.image ? (
                       isPDF ? (
                         <div className="w-full h-full pointer-events-none">
@@ -64,7 +64,7 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
                         />
                       )
                     ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-surface/50">
+                      <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
                         <span className="font-mono text-xs uppercase tracking-wider text-primary font-semibold mb-2">
                           {p.badge ?? "Credential"}
                         </span>
@@ -105,9 +105,9 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
             return (
               <article
                 key={p.slug}
-                className="group relative flex flex-col bg-main hover:bg-surface/60 transition-colors"
+                className="group relative flex flex-col rounded-2xl glass-card overflow-hidden"
               >
-                <div className="relative h-44 w-full overflow-hidden bg-surface border-b border-surface-light">
+                <div className="relative h-44 w-full overflow-hidden glass-inset border-b border-surface-light">
                   {p.image ? (
                     <Image
                       src={p.image}
@@ -117,7 +117,7 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
                       className="object-cover group-hover:scale-[1.02] transition-transform duration-300"
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col justify-between p-5 bg-surface/50">
+                    <div className="w-full h-full flex flex-col justify-between p-5">
                       <span className="font-mono text-[10px] uppercase tracking-wider text-primary font-semibold">
                         {p.category}
                       </span>
@@ -151,7 +151,7 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
                       {p.techStack.map((techItem) => (
                         <span
                           key={techItem}
-                          className="text-[10px] font-mono text-textMuted border border-[#D4D4D8] px-2 py-0.5 bg-main"
+                          className="text-[10px] font-mono rounded-lg glass-tag px-2 py-0.5"
                         >
                           {techItem}
                         </span>
@@ -164,7 +164,7 @@ export function CategoryGrid({ category, items }: CategoryGridProps) {
           })}
         </div>
       ) : (
-        <div className="flex flex-col items-center justify-center h-64 border border-dashed border-surface-light bg-surface/30">
+        <div className="flex flex-col items-center justify-center h-64 rounded-2xl glass-panel">
           <p className="text-textMuted font-mono text-sm">
             {t("categoryPage.emptyState")}
           </p>
